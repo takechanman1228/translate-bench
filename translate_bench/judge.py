@@ -20,8 +20,7 @@ two outputs are equal after removing surrounding whitespace, the item is a tie w
 reference or the names, and returns a winner and the major errors of each. Which output is A
 follows the SHA-256 of "translate-bench/v1/judge-pairwise/shown-first/", your system's name, "/"
 and the item ID (even first 32 bits: yours); the order of the items follows ".../order/". The
-release compared every system with DeepL API, whose output text is not published, so pairwise needs
-both prediction files.
+release compared every system with DeepL API; pairwise needs both prediction files.
 
 An answer is accepted only if it has every requested key and nothing else, with valid values; a
 request is sent at most twice per run. Each accepted answer is one line of the journal in --out,

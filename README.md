@@ -54,15 +54,17 @@ This gives your model's COMET-22 and chrF++ and its rank among the published sys
 | --- | --- |
 | [`results/overall.json`](results/overall.json) | The Overall score and its three parts for every system |
 | [`results/systems.json`](results/systems.json) | Every system: weights, revision, prompt and settings |
+| [`results/translations/`](results/translations/) | What each system wrote for each item |
 | [`results/scores/`](results/scores/) | Per-item COMET-22, MetricX-24 and chrF++ scores |
 | [`results/judges/`](results/judges/) | The LLM judges' decisions per item |
-| [`results/hard-cases/`](results/hard-cases/) | Pass or fail per hard case |
+| [`results/hard-cases/`](results/hard-cases/) | The hard cases with their rules, each system's translation, and pass or fail |
 | [`results/speed.json`](results/speed.json) | Speed and memory of the local systems |
-| [`datasets/`](datasets/) | Which items are in the test set, with a hash of each text |
+| [`datasets/texts.jsonl`](datasets/texts.jsonl) | The source text and the reference translation of each item |
+| [`datasets/`](datasets/) | Where each item comes from and how it was selected |
 | [`translate_bench/`](translate_bench/) | The command-line tool |
 | [`site/`](site/) | The leaderboard page |
 
-The test texts, the reference translations and the systems' outputs are not in the repository. `translate-bench prepare` downloads the texts from their publishers.
+Every file uses the same item ids, so you can put a source text, its reference, each system's translation and the scores side by side. The texts of 60 passages (Japanese, Chinese and Spanish into English, from older WMT test sets) are not included; their scores are.
 
 ## Feedback
 
@@ -77,7 +79,8 @@ Machine-readable: [CITATION.cff](CITATION.cff)
 ## Licences
 
 - **Code:** Apache-2.0 ([LICENSE](LICENSE)).
-- **Results and figures:** CC BY 4.0. They are for evaluation, not for training models.
-- **Test sets, model weights and services:** their own terms.
+- **Results and figures:** CC BY 4.0.
+- **Test texts and translations:** the licence of the test set they come from (CC BY-SA 4.0, Apache-2.0 or CC BY 4.0). They are for evaluation, not for training models.
+- **Model weights and services:** their own terms.
 
 Details are in [LICENSES.md](LICENSES.md).

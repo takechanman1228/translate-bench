@@ -6,6 +6,7 @@ How each number on the [leaderboard](https://takechanman1228.github.io/translate
 | --- | --- | --- |
 | Overall | [Overall score](#overall-score) | [`results/overall.json`](../results/overall.json) |
 | COMET-22, MetricX-24, chrF++ | [Standard quality](#standard-quality) | [`results/scores/`](../results/scores/), [`results/summary.json`](../results/summary.json) |
+| — | [Test data](#test-data) | [`datasets/texts.jsonl`](../datasets/texts.jsonl), [`results/translations/`](../results/translations/) |
 | Error-free, Preferred to DeepL API | [Reliability](#reliability) | [`results/judges/`](../results/judges/) |
 | Hard cases | [Hard cases](#hard-cases) | [`results/hard-cases/`](../results/hard-cases/) |
 | Peak memory, seconds per sentence | [Speed and memory](#speed-and-memory) | [`results/speed.json`](../results/speed.json) |
@@ -85,7 +86,9 @@ Each of the 18 directions has 200 sentences and 20 passages, 3,960 items in all.
 - Japanese, Chinese and Spanish to English: 20 documents written in that language. Japanese and Chinese come from the WMT23 test sets, Spanish from newstest2012 and 2013.
 - The other twelve directions: 20 WMT24++ documents, of which 14 are speech transcripts. Into English, source and reference exchange roles.
 
-**Selection.** Every sample was fixed from identifiers before any system was run. [`datasets/selection.json`](../datasets/selection.json) records each rule and its result, and `translate-bench prepare` recomputes them from the upstream files. [`datasets/items.jsonl`](../datasets/items.jsonl) lists the items with the SHA-256 of each source and reference. The texts themselves are not in the repository.
+**Selection.** Every sample was fixed from identifiers before any system was run. [`datasets/selection.json`](../datasets/selection.json) records each rule and its result, and `translate-bench prepare` recomputes them from the upstream files.
+
+**Texts.** [`datasets/texts.jsonl`](../datasets/texts.jsonl) has the source and the reference of each item, and [`results/translations/`](../results/translations/) has what each system wrote. The hard cases are in [`results/hard-cases/texts.jsonl`](../results/hard-cases/texts.jsonl), with their rules, and each system's translation of them in `results/hard-cases/translations/`. The 60 passages from the WMT12, WMT13 and WMT23 test sets (Japanese, Chinese and Spanish into English) are scored, but their texts are not included. [`datasets/items.jsonl`](../datasets/items.jsonl) lists every item with the SHA-256 of its source and reference, and `translate-bench verify` checks every published text against these hashes.
 
 ## How the systems were run
 
@@ -165,4 +168,5 @@ Items per request: sentences / passages. Concurrent requests: how many requests 
 - **Passages differ by direction.** In twelve directions most passages are speech transcripts, so a difference between directions can reflect genre as well as language.
 - **Into English, the sentence sources are translations.** They are NTREX's human translations of English news, and the English original is the reference.
 - **Public test sets.** The benchmark does not check whether a model was trained on them.
+- **Outputs are published as they were scored.** A few contain the model's own notes or reasoning next to the translation.
 - **The Overall score is one weighting.** Its three parts count equally. Another weighting would order the systems differently. Because its hard-cases part rests on 208 items, two systems a point or two apart are not separated.

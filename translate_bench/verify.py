@@ -1,11 +1,12 @@
 """`translate-bench verify`: rebuild the summaries from the item rows and compare.
 
-Needs only NumPy and sacreBLEU, no network, model or test text. It validates every results
+Needs only NumPy and sacreBLEU, no network, model or prepared inputs. It validates every results
 file against the schema, recomputes every number in results/summary.json (scores, coverage, paired
 intervals, size steps, MetricX-24 aggregates) from the item rows and exits non-zero on any
 difference. It also recomputes the judge aggregates and agreement (results/judges/), the speed subsets,
 the Overall score (results/overall.json) and the hard-cases pass rates and their intervals
-(results/hard-cases/).
+(results/hard-cases/). It hashes every published text (datasets/texts.jsonl, results/translations/ and their
+hard-case counterparts, see translate_bench.texts) and compares it with the digest published for it.
 
 Speed, memory and cost are published measurements that the item rows cannot reproduce; verify
 checks them for schema and range only. The summary's choices by memory, speed and cost are
@@ -362,7 +363,7 @@ def speed_subset_problems(root, release):
 
 
 def main(root, quiet=False):
-    from translate_bench import judge_results, ltb, overall
+    from translate_bench import judge_results, ltb, overall, texts
 
     problems = schema_problems(root)
     if problems:
@@ -380,6 +381,7 @@ def main(root, quiet=False):
     found += judge_results.check(root)
     found += overall.check(root)
     found += ltb.check(root)
+    found += texts.check(root)
     for line in found:
         print(line)
     systems = len(release.published)
@@ -402,6 +404,19 @@ def main(root, quiet=False):
             print(f"verify: hard cases ({ltb.BASE.as_posix()}/): pass rates and bootstrap intervals of {count} "
                   "systems, on all items, on those in the release's directions and, below 18 directions, on those in "
                   f"the covered directions, recomputed from the rows with no difference{second}.")
+        published = texts.counts(root)
+        if "standard" in published:
+            c = published["standard"]
+            print(f"verify: texts: {texts.TEXTS.as_posix()} holds the source and reference of {c['items']:,} items "
+                  f"and {texts.TRANSLATIONS.as_posix()}/ {c['translations']:,} outputs of {c['systems']} systems, one "
+                  f"per ok row; the {c['withheld']} items of {', '.join(c['datasets'])} have no text. Each text "
+                  "hashes to the digest in datasets/items.jsonl or the score rows.")
+        if "hard" in published:
+            c = published["hard"]
+            print(f"verify: hard-case texts: {texts.HARD_TEXTS.as_posix()} holds the source and {c['rules']:,} rules "
+                  f"of {c['items']} items and {texts.HARD_TRANSLATIONS.as_posix()}/ {c['translations']:,} translations "
+                  f"of {c['systems']} systems, one per row with a translation. Each source and translation hashes to "
+                  "the digest in the track's items or rows.")
         if overall.exists(root):
             counts = schema.read_json(root / overall.PATH)["counts"]
             print(f"verify: Overall score ({overall.PATH.as_posix()}): {counts['overall']} of {counts['systems']} "

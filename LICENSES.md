@@ -6,13 +6,31 @@ Apache License 2.0 ([LICENSE](LICENSE)).
 
 ## Results
 
-Copyright 2026 takechanman1228. The scores, tables, summaries and figures in this repository (`results/`, `datasets/`, `docs/overall.svg` and the leaderboard data in `site/data.js`) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit "Translate Bench, takechanman1228", link to the licence and indicate changes.
+Copyright 2026 takechanman1228. The scores, tables, summaries and figures in this repository (`results/`, `datasets/` except the texts, `docs/overall.svg` and the leaderboard data in `site/data.js`) are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Credit "Translate Bench, takechanman1228", link to the licence and indicate changes.
 
-The grant covers the author's own contributions only. The results are for evaluation, not for training models. Recipients of outputs generated with PLaMo are notified that, under Article 5(4) of the PLaMo Community License, a model trained on such outputs as described in Article 5(3) is subject to that licence; this repository holds only digests of those outputs.
+The grant covers the author's own contributions only. It does not cover the test texts or the systems' translations, which have the terms below.
+
+## Test texts and translations
+
+The repository includes the source texts and reference translations of the test sets (`datasets/texts.jsonl`, `results/hard-cases/texts.jsonl`) and what each system wrote (`results/translations/`, `results/hard-cases/translations/`). They are published so that the results can be inspected. They are for evaluation, not for training models.
+
+| Texts | Licence |
+| --- | --- |
+| Items with ids starting `ntrex/` (sources and references from NTREX-128) and the systems' translations of them | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit Federmann, Kocmi and Xin (2022), NTREX-128, Microsoft |
+| Items from WMT24++ (sources and references) and the systems' translations of them | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), as on the dataset card. The underlying WMT texts have their own provenance |
+| Hard cases (sources and rules from the Last Translation Benchmark) and the systems' translations of them | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit Zouhar et al. (2026) |
+
+The texts of the 60 passages from the WMT12, WMT13 and WMT23 test sets are not included.
+
+The translations are the unedited outputs of the systems named in each file. No rights are claimed in them beyond the licences above, and the terms of each model or service also apply:
+
+- **PLaMo.** The files `plamo-3-translate-*.jsonl` are outputs of PLaMo models. Under Article 5 of the [PLaMo Community License](https://plamo.preferredai.jp/info/plamo-community-license-en), the terms of that licence apply to any model trained using these outputs.
+- **TranslateGemma.** Subject to the [Gemma Terms](https://ai.google.dev/gemma/terms). A model trained on these outputs to perform like Gemma is a Model Derivative under those terms.
+- **Cloud services.** Outputs of the GPT, Claude, Gemini and DeepL systems are subject to each provider's terms.
 
 ## Third-party data, models, metrics and services
 
-This repository distributes the author's scores, identifiers (line numbers, document and segment ids, model ids), settings (revisions, client flags) and SHA-256 digests for the datasets, models, metrics and services below. It distributes no test text, no model weights and no system outputs. Obtain datasets and weights from their publishers and keep their notices for any separate use. The results are for evaluation, not for training models. [Results licence](LICENSE-results.md)
+This repository distributes no model weights. Obtain datasets and weights from their publishers and keep their notices for any separate use.
 
 ### Test sets
 
@@ -25,7 +43,7 @@ This repository distributes the author's scores, identifiers (line numbers, docu
 | [WMT24++](https://huggingface.co/datasets/google/wmt24pp) | Apache-2.0 dataset card; the underlying WMT texts have their own provenance. [WMT24 overview](https://aclanthology.org/2024.wmt-1.1/), [WMT24++](https://aclanthology.org/2025.findings-acl.634/) |
 | [Last Translation Benchmark](https://github.com/zouharvi/last-translation-benchmark) (hard cases, [results/hard-cases](results/hard-cases/)) | Vilém Zouhar and the LTB contributors. Zouhar et al. (2026), [arXiv:2609.04173](https://arxiv.org/abs/2609.04173). Data [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code MIT |
 
-`translate-bench prepare` downloads these files from their publishers. Keep the texts it writes out of public repositories, issues and pull requests.
+`translate-bench prepare` downloads these files from their publishers.
 
 ### Local models
 
@@ -61,7 +79,7 @@ The registry ([`results/systems.json`](results/systems.json)) gives each quantiz
 | Apple Intelligence on-device model (Foundation Models, permissive guardrails) | Apple operating-system framework, no weight file | Apple's terms for macOS |
 | Apple Translation framework (on-device) | Apple operating-system framework, no weight file | Apple's terms for macOS |
 
-TranslateGemma is subject to the [Gemma Terms](https://ai.google.dev/gemma/terms). Outputs of PLaMo models are subject to the notice under [Results](#results).
+TranslateGemma is subject to the [Gemma Terms](https://ai.google.dev/gemma/terms). Outputs of PLaMo models are subject to the notice under [Test texts and translations](#test-texts-and-translations).
 
 ### Metrics and tools
 

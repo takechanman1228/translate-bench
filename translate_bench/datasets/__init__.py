@@ -4,7 +4,8 @@ datasets/sources.json lists every upstream file with its URL, revision and SHA-2
 datasets/items.jsonl lists every item with its source document, the upstream segments it is
 built from and the SHA-256 of its source and reference texts; datasets/selection.json records
 the frozen selection rules and their historical seed strings; datasets/release.json gives the
-SHA-256 of the two assembled input files. No text is stored in the repository.
+SHA-256 of the two assembled input files; datasets/texts.jsonl holds the source and reference texts of
+the items outside the withheld origin datasets (translate_bench.texts).
 """
 
 from translate_bench import schema

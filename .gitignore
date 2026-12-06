@@ -1,4 +1,3 @@
-# Test texts, references, outputs and downloads never belong in the repository.
 private/
 .cache/
 .env

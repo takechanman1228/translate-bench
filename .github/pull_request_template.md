@@ -5,4 +5,4 @@ What changes and why.
 ## Checks
 
 - [ ] `make check` passes
-- [ ] No test text, reference, output, log, API key, local path or account detail is added
+- [ ] No log, API key, local path or account detail is added, and no text outside the generated text files

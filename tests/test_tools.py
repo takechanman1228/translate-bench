@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("check_public_tree", ROOT / "tools/check_public_tree.py")
@@ -176,6 +177,64 @@ class PublicTreeTest(unittest.TestCase):
         for name in ("results/notes.json", "results/hard-cases/notes.txt", "results/hard-cases/third-verifier.json",
                      "results/judges/pairwise/sys-a.json", "results/scores/sys-a.json"):
             self.assertIn("file outside the results allow-list", self.issues(self.repo({name: "{}"})), name)
+
+    def text_files(self, name=None, row=None):
+        """The four published text files with made-up texts, the one at `name` holding `row` instead."""
+        source = "The minister said the bridge would reopen next week after the repairs."
+        reference, output = "政府は来週の会議で新しい計画を発表する予定です", "政府は来週の会議で計画を発表する予定です"
+        files = {
+            "datasets/texts.jsonl": {"id": "syn/1/en-ja", "source": source, "reference": reference},
+            "results/translations/sys-a.jsonl": {"id": "syn/1/en-ja", "translation": output},
+            "results/hard-cases/texts.jsonl": {"id": 7, "source": source, "rules": ["Should say 'bridge', not 'road'"]},
+            "results/hard-cases/translations/sys-a.jsonl": {"id": 7, "translation": source},
+        }
+        if name:
+            files[name] = row
+        return self.repo({k: json.dumps(v, ensure_ascii=False) + "\n" for k, v in files.items()})
+
+    def test_text_files(self):
+        self.assertEqual(self.issues(self.text_files()), set())
+        translation = "results/translations/sys-a.jsonl"
+        cases = {
+            "field outside the texts allow-list": {"id": "x", "translation": "t", "note": "n"},
+            "text field that is not text": {"id": "x", "translation": ["t"]},
+            "natural-language text in a data field": {"id": "The minister said the bridge would reopen soon.",
+                                                      "translation": "t"},
+        }
+        for issue, row in cases.items():
+            self.assertIn(issue, self.issues(self.text_files(translation, row)), issue)
+        root = self.text_files("results/hard-cases/texts.jsonl", {"id": 7, "source": "s", "rules": "r"})
+        self.assertIn("text field that is not text", self.issues(root))
+        root = self.text_files("results/hard-cases/translations/sys-a.jsonl", {"id": 7, "translation": "t", "pass": 1})
+        self.assertIn("field outside the texts allow-list", self.issues(root))
+        # Elsewhere a text field is still natural language in a data field, and a path outside the allow-list.
+        row = json.dumps({"id": "x", "translation": "The minister said the bridge would reopen next week."}) + "\n"
+        for name, issue in (("results/scores/sys-a.jsonl", "natural-language text in a data field"),
+                            ("results/translations/a.json", "file outside the results allow-list"),
+                            ("results/hard-cases/translations/sub/a.jsonl", "file outside the results allow-list")):
+            self.assertIn(issue, self.issues(self.repo({name: row})), name)
+
+    def test_text_files_keep_the_text_wide_rules(self):
+        address, phrase = join("someone", "@", "example.org"), PLANTED["machine_bigrams"][0]
+        allowed = dict(emails={sha(address)}, machine_bigrams={sha(phrase)})
+        patched = tuple((pattern, fields, allowed) for pattern, fields, _ in check_public_tree.TEXT_FILES)
+
+        def translation(text):
+            return self.text_files("results/translations/sys-a.jsonl", {"id": "x", "translation": text})
+
+        with mock.patch.object(check_public_tree, "TEXT_FILES", patched):
+            # A listed address or phrase passes in a text file, also after words of a script without spaces.
+            for text in (f"Write to {address} today.", f"メール{address}", f"Its {phrase} failed."):
+                self.assertEqual(self.issues(translation(text)), set(), text)
+            # Any other match is still found, and the listed ones are still found in other files.
+            cases = {"email": join("Write to other", "@", "example.org today."),
+                     "local path": join("see /", "Users/someone/x"),
+                     "credential": join("token hf", "_abcdefghijklmnop"),
+                     "internal name": "the zzinternal-name-example run", "machine state": "the zzmachinestate was fine"}
+            for issue, text in cases.items():
+                self.assertIn(issue, self.issues(translation(text)), issue)
+            self.assertEqual(self.issues(self.repo({"a.md": f"{address} and {phrase}\n"})), {"email", "machine state"})
+        self.assertEqual(self.issues(translation(f"Write to {address}.")), {"email"})
 
     def test_input_files_are_never_published(self):
         self.assertIn("private or input file", self.issues(self.repo({"inputs.tsv": "id\tsource\n"})))

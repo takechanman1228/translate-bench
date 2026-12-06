@@ -1,6 +1,6 @@
 {
  "schema": "translate-bench/sources@1",
- "description": "Every upstream file the inputs are built from, with the revision and SHA-256 that were verified. No text is distributed here.",
+ "description": "Every upstream file the inputs are built from, with the revision and SHA-256 that were verified. The texts drawn from them are in datasets/texts.jsonl.",
  "files": {
   "ntrex-128/DOCUMENT_IDS.tsv": {
    "dataset": "NTREX-128",

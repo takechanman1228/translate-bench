@@ -15,6 +15,9 @@ included. Historical seed strings that must stay verbatim are recognised by thei
 `--deny FILE` (or `extra=` of `check`) adds digests to these lists for one run: a JSON object whose
 keys are names of LISTS and whose values are lists of SHA-256 digests. The tests use it to plant
 made-up names, so the tree never holds a denied name in any form.
+
+Test texts and outputs may appear only in the four text files of TEXT_FILES, each line with exactly
+their fields; every other rule applies to them as to any file, except for the matches listed there.
 """
 
 import argparse
@@ -126,9 +129,32 @@ BINARY_OK = (".png",)
 ID = r"[a-z0-9][a-z0-9.-]*"
 RESULTS_LAYOUT = re.compile(r"^results/")
 RESULTS_FILES = re.compile(
-    rf"^results/(?:(?:systems|overall|summary|speed)\.json|scores/{ID}\.jsonl|judges/(?:summary|agreement)\.json"
-    rf"|judges/(?:pairwise|errors)/{ID}__{ID}\.json|hard-cases/(?:items\.jsonl|summary\.json|second-verifier\.json"
-    rf"|rows/{ID}\.jsonl))$")
+    rf"^results/(?:(?:systems|overall|summary|speed)\.json|scores/{ID}\.jsonl|translations/{ID}\.jsonl"
+    rf"|judges/(?:summary|agreement)\.json|judges/(?:pairwise|errors)/{ID}__{ID}\.json"
+    rf"|hard-cases/(?:items\.jsonl|summary\.json|second-verifier\.json|rows/{ID}\.jsonl|texts\.jsonl"
+    rf"|translations/{ID}\.jsonl))$")
+# The published test texts and outputs (translate_bench.texts): (path, fields of every line in order, allowed).
+# Only the TEXT_FIELDS may hold natural language. `allowed` holds SHA-256 digests of matches of the text-wide rules
+# that occur in the test texts and outputs themselves: e-mail addresses (an organisation's public address in a news
+# text, an anonymisation placeholder of WMT24++ and the forms some references and systems gave them) and a two-word
+# phrase of the machine-state list that some outputs use as ordinary words.
+TEXT_FILES = (
+    (re.compile(r"^datasets/texts\.jsonl$"), ("id", "source", "reference"), dict(emails={
+        "2fa380ca7946d1825039ab765e444d20a78ae01006917cd161655eb701d568dd",
+        "5c54abe8ae53f986456991b81edbfd4c51e2b2aeff726443266c5c24af3bd415",
+        "eb965a4043591013dd51598b29afde1b3a923a7603d02d7005e5832c4f5fbee6"})),
+    (re.compile(rf"^results/translations/{ID}\.jsonl$"), ("id", "translation"), dict(emails={
+        "2fa380ca7946d1825039ab765e444d20a78ae01006917cd161655eb701d568dd",
+        "5c54abe8ae53f986456991b81edbfd4c51e2b2aeff726443266c5c24af3bd415",
+        "dd8cbf4ee81e95ec6c9fc9ff280606ccf452056d4c6ce81e86faebd2e06b5d5c",
+        "3a41784a7cd6f3c9df9d1a846a9620e00e918cebb7d969d401bd86bd34602ca1"},
+        machine_bigrams={"47d919c894133dfd95ce99e016b1174502244f25784d8e790bd04c97caaf18a6"})),
+    (re.compile(r"^results/hard-cases/texts\.jsonl$"), ("id", "source", "rules"), {}),
+    (re.compile(rf"^results/hard-cases/translations/{ID}\.jsonl$"), ("id", "translation"), {}),
+)
+TEXT_FIELDS = ("source", "reference", "translation", "rules")
+# The address within an e-mail match, which may start with words of a script without spaces.
+ADDRESS = re.compile(r"[A-Za-z0-9._%+-]+@.+")
 JUDGE_ROWS = re.compile(r"/judges?/(?:pairwise|errors)/")
 HARD_CASES = re.compile(r"^results/hard-cases/")
 LTB_FIELDS = {
@@ -251,13 +277,30 @@ def denied_words(text, lists=None):
     return any(sha(pair) in lists["bigrams"] or sha(pair.lower()) in lists["bigrams_folded"] for pair in pairs)
 
 
-def machine_state(text, lists=None):
+def machine_state(text, lists=None, allowed=frozenset()):
     lists = lists or deny_lists()
     words = {w.lower() for w in re.findall(r"[A-Za-z0-9_]+", text)}
     if any(sha(w) in lists["machine_tokens"] for w in words):
         return True
     plain = [w.lower() for w in re.findall(r"[A-Za-z0-9_]+", text)]
-    return any(sha(f"{a} {b}") in lists["machine_bigrams"] for a, b in zip(plain, plain[1:]))
+    denied = lists["machine_bigrams"] - allowed
+    return any(sha(f"{a} {b}") in denied for a, b in zip(plain, plain[1:]))
+
+
+def text_file(path):
+    """(fields, allowed) of a published text file, else None."""
+    return next(((fields, allowed) for pattern, fields, allowed in TEXT_FILES if pattern.match(path)), None)
+
+
+def text_value(key, value):
+    if key == "rules":
+        return isinstance(value, list) and all(isinstance(x, str) for x in value)
+    return isinstance(value, str)
+
+
+def allowed_email(match, allowed):
+    address = ADDRESS.search(match)
+    return sha(address.group(0) if address else match) in allowed.get("emails", ())
 
 
 def walk(value, key, path, problems, rows_file):
@@ -282,24 +325,33 @@ def inspect(path, data, lists=None):
         text = data.decode("utf-8")
     except UnicodeDecodeError:
         return set() if path.endswith(BINARY_OK) else {"unexpected binary file"}
+    texts = text_file(path)
+    exempt = texts[1] if texts else {}
     for name, pattern in PATTERNS.items():
         for match in pattern.finditer(text):
-            if name == "email" and NOREPLY.fullmatch(match.group(0)):
+            if name == "email" and (NOREPLY.fullmatch(match.group(0)) or allowed_email(match.group(0), exempt)):
                 continue
             problems.add(name)
             break
     if denied_words(text, lists):
         problems.add("internal name")
-    if machine_state(text, lists):
+    if machine_state(text, lists, frozenset(exempt.get("machine_bigrams", ()))):
         problems.add("machine state")
     if RESULTS_LAYOUT.match(path) and not RESULTS_FILES.match(path):
         problems.add("file outside the results allow-list")
-    hard_cases = HARD_CASES.sub("", path) if HARD_CASES.match(path) else None
+    hard_cases = HARD_CASES.sub("", path) if HARD_CASES.match(path) and not texts else None
     try:
         if path.endswith(".jsonl"):
             values = [json.loads(line) for line in text.splitlines() if line.strip()]
             for value in values:
-                if hard_cases == "items.jsonl" and isinstance(value, dict):
+                if texts:
+                    if not isinstance(value, dict) or list(value) != list(texts[0]):
+                        problems.add("field outside the texts allow-list")
+                        continue
+                    if not all(text_value(k, v) for k, v in value.items() if k in TEXT_FIELDS):
+                        problems.add("text field that is not text")
+                    value = {k: v for k, v in value.items() if k not in TEXT_FIELDS}
+                elif hard_cases == "items.jsonl" and isinstance(value, dict):
                     # LTB's language labels name a variety, e.g. "French (Switzerland, Canton of Vaud)".
                     labels = [value.get(k) for k in LTB_LABELS]
                     if any(not isinstance(x, str) or len(x) > LTB_LABEL_MAX for x in labels):

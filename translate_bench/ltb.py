@@ -3,7 +3,8 @@
 results/hard-cases/ holds `items.jsonl` (one row per item: id, direction, languages, SHA-256 of the
 source text, number of rules, whether the item is in the release's directions), `rows/SYSTEM.jsonl`
 (one row per item: pass, per-rule verdicts, status, SHA-256 of the translation) and `summary.json`.
-No source text, rule text or translation. `second-verifier.json`, when present, gives for some systems the
+The source texts, rules and translations are in `texts.jsonl` and `translations/` (translate_bench.texts).
+`second-verifier.json`, when present, gives for some systems the
 items in the release's directions that a second verifier passed and the items on which it agrees with the
 summary's verifier; the check ties its counts to the rows.
 

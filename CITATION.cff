@@ -1,4 +1,4 @@
-cff-version: 0.1.0
+cff-version: 0.1.1
 message: "If you use Translate Bench or its results, please cite it."
 type: software
 title: "Translate Bench"
@@ -9,7 +9,7 @@ abstract: >-
   from them.
 authors:
   - alias: takechanman1228
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-05
 repository-code: "https://github.com/takechanman1228/translate-bench"
 url: "https://github.com/takechanman1228/translate-bench"
