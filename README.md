@@ -1,0 +1,83 @@
+# Translate Bench
+
+A benchmark of machine translation for local models and cloud services. Every system translates the same texts and is scored the same way, for quality, speed and memory.
+
+**[Open the leaderboard](https://takechanman1228.github.io/translate-bench/)** to see all results and filter them by language.
+
+![Overall score of the 39 systems that have one, local in blue and cloud in orange](docs/overall.svg)
+
+## What was measured
+
+- **Systems:** 40 in total. 27 run locally (Gemma, Qwen, TranslateGemma, Index-Translate, PLaMo, Hy-MT2, Apple Intelligence and others) and 13 are cloud services (GPT, Claude, Gemini and DeepL).
+- **Languages:** 18 directions. English to and from Japanese, Simplified Chinese, Spanish, Korean, French, German, Brazilian Portuguese, Arabic and Indonesian.
+- **Test sets:** 200 news sentences (NTREX-128) and 20 longer passages (WMT) per direction, plus 208 hard cases from the Last Translation Benchmark.
+- **Hardware:** local models ran on one Apple M6 with 32 GiB of memory, with 4-bit weights.
+
+## How quality is scored
+
+| Score | Question it answers | How it is measured |
+| --- | --- | --- |
+| **Standard** (COMET-22) | Is the translation close to a human translation? | A learned metric compares each output with a reference translation. |
+| **Reliability** (Error-free) | How often is the translation free of errors? | Two LLM judges, Claude Fable 5.2 and GPT-6.2 Astra, mark errors. The score is the share of translations with none. |
+| **Hard cases** | Does it handle texts that need cultural knowledge or careful reading? | The share of 208 hard items that meet all their handwritten rules. |
+| **Overall** | Which system is best in general? | The mean of the three scores above, from 0 to 100. |
+
+Speed and peak memory are reported for local models. [Methodology](docs/methodology.md) explains each score, how every system was run, and the limits of the benchmark.
+
+## Check the numbers
+
+You need Python 3.11 or 3.12. No GPU, API key or download of test data is needed.
+
+```sh
+git clone https://github.com/takechanman1228/translate-bench.git && cd translate-bench
+python -m pip install -e .
+translate-bench verify          # recompute every score and ranking from the per-item results
+translate-bench leaderboard     # print the table
+```
+
+## Evaluate your own model
+
+`evaluate` works with any OpenAI-compatible endpoint, such as llama-server, Ollama, LM Studio, vLLM or a hosted API. It sends the test texts to the endpoint you choose.
+
+```sh
+python -m pip install -e '.[comet]'
+translate-bench prepare         # download the test sets and check their hashes
+translate-bench evaluate --model my-model --base-url http://127.0.0.1:8080/v1 \
+    --metrics chrf,comet22 --out private/runs/my-model
+```
+
+This gives your model's COMET-22 and chrF++ and its rank among the published systems. It does not give an Overall score, because that also needs the two LLM judges and the hard cases. [Reproduce](docs/reproduce.md) has every step, including how to rerun a published system with its exact settings.
+
+## What is in this repository
+
+| Path | Content |
+| --- | --- |
+| [`results/overall.json`](results/overall.json) | The Overall score and its three parts for every system |
+| [`results/systems.json`](results/systems.json) | Every system: weights, revision, prompt and settings |
+| [`results/scores/`](results/scores/) | Per-item COMET-22, MetricX-24 and chrF++ scores |
+| [`results/judges/`](results/judges/) | The LLM judges' decisions per item |
+| [`results/hard-cases/`](results/hard-cases/) | Pass or fail per hard case |
+| [`results/speed.json`](results/speed.json) | Speed and memory of the local systems |
+| [`datasets/`](datasets/) | Which items are in the test set, with a hash of each text |
+| [`translate_bench/`](translate_bench/) | The command-line tool |
+| [`site/`](site/) | The leaderboard page |
+
+The test texts, the reference translations and the systems' outputs are not in the repository. `translate-bench prepare` downloads the texts from their publishers.
+
+## Feedback
+
+To suggest a model, report a wrong number or ask a question, please [open an issue](https://github.com/takechanman1228/translate-bench/issues). See [CONTRIBUTING.md](CONTRIBUTING.md) before sending code.
+
+## Citation
+
+takechanman1228 (2026). *Translate Bench v0.1: a benchmark of machine translation for local models and cloud services.* https://github.com/takechanman1228/translate-bench
+
+Machine-readable: [CITATION.cff](CITATION.cff)
+
+## Licences
+
+- **Code:** Apache-2.0 ([LICENSE](LICENSE)).
+- **Results and figures:** CC BY 4.0. They are for evaluation, not for training models.
+- **Test sets, model weights and services:** their own terms.
+
+Details are in [LICENSES.md](LICENSES.md).

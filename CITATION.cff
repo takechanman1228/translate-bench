@@ -1,0 +1,21 @@
+cff-version: 0.1.0
+message: "If you use Translate Bench or its results, please cite it."
+type: software
+title: "Translate Bench"
+abstract: >-
+  A benchmark of machine translation for local models and cloud services: 40 systems in 18 directions between
+  English and nine languages, scored with COMET-22, two LLM judges and hard cases from the Last Translation
+  Benchmark, with speed and memory for local models, per-item results and the code that recomputes every score
+  from them.
+authors:
+  - alias: takechanman1228
+version: 0.1.0
+date-released: 2026-12-05
+repository-code: "https://github.com/takechanman1228/translate-bench"
+url: "https://github.com/takechanman1228/translate-bench"
+license: Apache-2.0
+keywords:
+  - machine translation
+  - benchmark
+  - evaluation
+  - local models

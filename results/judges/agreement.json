@@ -1,0 +1,815 @@
+{
+ "schema": "translate-bench/judge-agreement@1",
+ "release": "v0.1",
+ "judges": [
+  "claude-fable-5-2",
+  "gpt-6.2-astra"
+ ],
+ "stage": "errors",
+ "description": "The unit is a system's annotated item: both judges' counts for the same output (each distinct output is annotated once per judge and shared by the systems that produced it). error_free is each judge's weighted share of the system's items with no error counted, as in the summary ('all': directions with both text types, 50:50, directions equal); difference is the second judge's minus the first's, with a paired document-bootstrap 95% interval. agreement is the share of items on which the two judges agree whether the item is error-free, kappa is Cohen's kappa on that, and critical_major_agreement the share on which they agree whether it has a critical or major error. vendors gives the mean over a group's systems of each judge's error-free share (cloud systems by developer; local systems as one group). own_vendor asks whether a judge favours its own vendor's systems: the mean of its error-free share minus the other judge's on those systems, the same on all other systems, and the excess of the first over the second.",
+ "overall": {
+  "n": 11019,
+  "agreement": 0.8946,
+  "kappa": 0.7833,
+  "critical_major_agreement": 0.9053,
+  "error_free": {
+   "claude-fable-5-2": 0.602,
+   "gpt-6.2-astra": 0.5674
+  }
+ },
+ "systems": {
+  "apple-foundation-models": {
+   "kind": "local",
+   "developer": "Apple",
+   "n": 214,
+   "error_free": {
+    "claude-fable-5-2": 0.3846,
+    "gpt-6.2-astra": 0.3705
+   },
+   "difference": -0.014,
+   "difference_95": [
+    -0.0625,
+    0.0318
+   ],
+   "agreement": 0.8925,
+   "kappa": 0.771,
+   "critical_major_agreement": 0.8972
+  },
+  "apple-foundation-models-permissive": {
+   "kind": "local",
+   "developer": "Apple",
+   "n": 224,
+   "error_free": {
+    "claude-fable-5-2": 0.3839,
+    "gpt-6.2-astra": 0.3661
+   },
+   "difference": -0.0179,
+   "difference_95": [
+    -0.0636,
+    0.0252
+   ],
+   "agreement": 0.8929,
+   "kappa": 0.7715,
+   "critical_major_agreement": 0.8929
+  },
+  "apple-translation": {
+   "kind": "local",
+   "developer": "Apple",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.3125,
+    "gpt-6.2-astra": 0.2986
+   },
+   "difference": -0.0139,
+   "difference_95": [
+    -0.0442,
+    0.0122
+   ],
+   "agreement": 0.9444,
+   "kappa": 0.8691,
+   "critical_major_agreement": 0.8715
+  },
+  "claude-fable-5-2": {
+   "kind": "cloud",
+   "developer": "Anthropic",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9653,
+    "gpt-6.2-astra": 0.9062
+   },
+   "difference": -0.059,
+   "difference_95": [
+    -0.0899,
+    -0.0306
+   ],
+   "agreement": 0.934,
+   "kappa": 0.4591,
+   "critical_major_agreement": 0.9688
+  },
+  "claude-haiku-5-5": {
+   "kind": "cloud",
+   "developer": "Anthropic",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.6493,
+    "gpt-6.2-astra": 0.6181
+   },
+   "difference": -0.0312,
+   "difference_95": [
+    -0.0688,
+    0.0004
+   ],
+   "agreement": 0.9062,
+   "kappa": 0.7983,
+   "critical_major_agreement": 0.9132
+  },
+  "claude-opus-5-5": {
+   "kind": "cloud",
+   "developer": "Anthropic",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9444,
+    "gpt-6.2-astra": 0.8854
+   },
+   "difference": -0.059,
+   "difference_95": [
+    -0.1001,
+    -0.0201
+   ],
+   "agreement": 0.8993,
+   "kappa": 0.3603,
+   "critical_major_agreement": 0.9757
+  },
+  "claude-sonnet-5-5": {
+   "kind": "cloud",
+   "developer": "Anthropic",
+   "n": 286,
+   "error_free": {
+    "claude-fable-5-2": 0.8819,
+    "gpt-6.2-astra": 0.809
+   },
+   "difference": -0.0729,
+   "difference_95": [
+    -0.116,
+    -0.0302
+   ],
+   "agreement": 0.8636,
+   "kappa": 0.4863,
+   "critical_major_agreement": 0.9406
+  },
+  "deepl-api": {
+   "kind": "cloud",
+   "developer": "DeepL",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.7118,
+    "gpt-6.2-astra": 0.6632
+   },
+   "difference": -0.0486,
+   "difference_95": [
+    -0.0965,
+    -0.0031
+   ],
+   "agreement": 0.8681,
+   "kappa": 0.6938,
+   "critical_major_agreement": 0.9097
+  },
+  "eurollm-22b-instruct-2512": {
+   "kind": "local",
+   "developer": "EuroLLM Team",
+   "n": 256,
+   "error_free": {
+    "claude-fable-5-2": 0.4922,
+    "gpt-6.2-astra": 0.457
+   },
+   "difference": -0.0352,
+   "difference_95": [
+    -0.0778,
+    0.0077
+   ],
+   "agreement": 0.8945,
+   "kappa": 0.7888,
+   "critical_major_agreement": 0.8984
+  },
+  "gemini-3.8-flash": {
+   "kind": "cloud",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9132,
+    "gpt-6.2-astra": 0.8333
+   },
+   "difference": -0.0799,
+   "difference_95": [
+    -0.117,
+    -0.0417
+   ],
+   "agreement": 0.8646,
+   "kappa": 0.3969,
+   "critical_major_agreement": 0.9549
+  },
+  "gemini-4-argon": {
+   "kind": "cloud",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.875,
+    "gpt-6.2-astra": 0.8576
+   },
+   "difference": -0.0174,
+   "difference_95": [
+    -0.0545,
+    0.019
+   ],
+   "agreement": 0.8854,
+   "kappa": 0.5056,
+   "critical_major_agreement": 0.941
+  },
+  "gemini-4-hydrogen": {
+   "kind": "cloud",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9444,
+    "gpt-6.2-astra": 0.9062
+   },
+   "difference": -0.0382,
+   "difference_95": [
+    -0.0722,
+    -0.0047
+   ],
+   "agreement": 0.9201,
+   "kappa": 0.425,
+   "critical_major_agreement": 0.9757
+  },
+  "gemini-4-neon": {
+   "kind": "cloud",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9653,
+    "gpt-6.2-astra": 0.9236
+   },
+   "difference": -0.0417,
+   "difference_95": [
+    -0.0715,
+    -0.0136
+   ],
+   "agreement": 0.9236,
+   "kappa": 0.278,
+   "critical_major_agreement": 0.9757
+  },
+  "gemma-4-12b-it": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.5799,
+    "gpt-6.2-astra": 0.5382
+   },
+   "difference": -0.0417,
+   "difference_95": [
+    -0.0963,
+    0.012
+   ],
+   "agreement": 0.8472,
+   "kappa": 0.6907,
+   "critical_major_agreement": 0.8542
+  },
+  "gemma-4-31b-it": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 287,
+   "error_free": {
+    "claude-fable-5-2": 0.7426,
+    "gpt-6.2-astra": 0.683
+   },
+   "difference": -0.0595,
+   "difference_95": [
+    -0.1009,
+    -0.016
+   ],
+   "agreement": 0.8362,
+   "kappa": 0.6019,
+   "critical_major_agreement": 0.899
+  },
+  "gemma-4-e2b-it": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.3368,
+    "gpt-6.2-astra": 0.2986
+   },
+   "difference": -0.0382,
+   "difference_95": [
+    -0.0719,
+    -0.0078
+   ],
+   "agreement": 0.9201,
+   "kappa": 0.8161,
+   "critical_major_agreement": 0.8681
+  },
+  "gemma-4-e4b-it": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.4201,
+    "gpt-6.2-astra": 0.4167
+   },
+   "difference": -0.0035,
+   "difference_95": [
+    -0.044,
+    0.0347
+   ],
+   "agreement": 0.8785,
+   "kappa": 0.7503,
+   "critical_major_agreement": 0.8646
+  },
+  "gpt-6-luna": {
+   "kind": "cloud",
+   "developer": "OpenAI",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.8472,
+    "gpt-6.2-astra": 0.7778
+   },
+   "difference": -0.0694,
+   "difference_95": [
+    -0.1121,
+    -0.0291
+   ],
+   "agreement": 0.8681,
+   "kappa": 0.5704,
+   "critical_major_agreement": 0.9271
+  },
+  "gpt-6.1-terra": {
+   "kind": "cloud",
+   "developer": "OpenAI",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9236,
+    "gpt-6.2-astra": 0.8924
+   },
+   "difference": -0.0313,
+   "difference_95": [
+    -0.0639,
+    -0.0
+   ],
+   "agreement": 0.9271,
+   "kappa": 0.5649,
+   "critical_major_agreement": 0.9479
+  },
+  "gpt-6.2-astra": {
+   "kind": "cloud",
+   "developer": "OpenAI",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9444,
+    "gpt-6.2-astra": 0.9514
+   },
+   "difference": 0.0069,
+   "difference_95": [
+    -0.0181,
+    0.032
+   ],
+   "agreement": 0.9306,
+   "kappa": 0.2969,
+   "critical_major_agreement": 0.9826
+  },
+  "gpt-6.2-sol": {
+   "kind": "cloud",
+   "developer": "OpenAI",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9375,
+    "gpt-6.2-astra": 0.9549
+   },
+   "difference": 0.0174,
+   "difference_95": [
+    -0.012,
+    0.0437
+   ],
+   "agreement": 0.934,
+   "kappa": 0.3532,
+   "critical_major_agreement": 0.9896
+  },
+  "hy-mt2-1.8b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.2882,
+    "gpt-6.2-astra": 0.2604
+   },
+   "difference": -0.0278,
+   "difference_95": [
+    -0.0615,
+    0.0051
+   ],
+   "agreement": 0.9236,
+   "kappa": 0.8083,
+   "critical_major_agreement": 0.8819
+  },
+  "hy-mt2-30b-a3b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.5903,
+    "gpt-6.2-astra": 0.5347
+   },
+   "difference": -0.0556,
+   "difference_95": [
+    -0.1038,
+    -0.011
+   ],
+   "agreement": 0.8681,
+   "kappa": 0.7328,
+   "critical_major_agreement": 0.8507
+  },
+  "hy-mt2-7b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.5243,
+    "gpt-6.2-astra": 0.5
+   },
+   "difference": -0.0243,
+   "difference_95": [
+    -0.0642,
+    0.0162
+   ],
+   "agreement": 0.8854,
+   "kappa": 0.7708,
+   "critical_major_agreement": 0.8438
+  },
+  "index-translate-2b": {
+   "kind": "local",
+   "developer": "Bilibili",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.4028,
+    "gpt-6.2-astra": 0.3472
+   },
+   "difference": -0.0556,
+   "difference_95": [
+    -0.0966,
+    -0.0169
+   ],
+   "agreement": 0.875,
+   "kappa": 0.7342,
+   "critical_major_agreement": 0.8854
+  },
+  "index-translate-35b-a3b-preview": {
+   "kind": "local",
+   "developer": "Bilibili",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.6562,
+    "gpt-6.2-astra": 0.6215
+   },
+   "difference": -0.0347,
+   "difference_95": [
+    -0.0879,
+    0.015
+   ],
+   "agreement": 0.8611,
+   "kappa": 0.6994,
+   "critical_major_agreement": 0.8993
+  },
+  "index-translate-9b": {
+   "kind": "local",
+   "developer": "Bilibili",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.6528,
+    "gpt-6.2-astra": 0.6007
+   },
+   "difference": -0.0521,
+   "difference_95": [
+    -0.1004,
+    -0.0073
+   ],
+   "agreement": 0.8438,
+   "kappa": 0.667,
+   "critical_major_agreement": 0.8785
+  },
+  "plamo-3-translate-0.8b": {
+   "kind": "local",
+   "developer": "Preferred Networks",
+   "n": 256,
+   "error_free": {
+    "claude-fable-5-2": 0.3438,
+    "gpt-6.2-astra": 0.3281
+   },
+   "difference": -0.0156,
+   "difference_95": [
+    -0.0542,
+    0.0202
+   ],
+   "agreement": 0.9297,
+   "kappa": 0.8425,
+   "critical_major_agreement": 0.9062
+  },
+  "plamo-3-translate-2b": {
+   "kind": "local",
+   "developer": "Preferred Networks",
+   "n": 256,
+   "error_free": {
+    "claude-fable-5-2": 0.5156,
+    "gpt-6.2-astra": 0.5
+   },
+   "difference": -0.0156,
+   "difference_95": [
+    -0.0516,
+    0.0169
+   ],
+   "agreement": 0.9062,
+   "kappa": 0.8125,
+   "critical_major_agreement": 0.9141
+  },
+  "plamo-3-translate-31b": {
+   "kind": "local",
+   "developer": "Preferred Networks",
+   "n": 256,
+   "error_free": {
+    "claude-fable-5-2": 0.6719,
+    "gpt-6.2-astra": 0.6055
+   },
+   "difference": -0.0664,
+   "difference_95": [
+    -0.1069,
+    -0.0279
+   ],
+   "agreement": 0.8789,
+   "kappa": 0.7389,
+   "critical_major_agreement": 0.8789
+  },
+  "plamo-3-translate-8b": {
+   "kind": "local",
+   "developer": "Preferred Networks",
+   "n": 256,
+   "error_free": {
+    "claude-fable-5-2": 0.5703,
+    "gpt-6.2-astra": 0.5508
+   },
+   "difference": -0.0195,
+   "difference_95": [
+    -0.0548,
+    0.016
+   ],
+   "agreement": 0.9102,
+   "kappa": 0.8177,
+   "critical_major_agreement": 0.9219
+  },
+  "qwen-mt-lumen": {
+   "kind": "local",
+   "developer": "Alibaba",
+   "n": 88,
+   "error_free": {
+    "claude-fable-5-2": 0.575,
+    "gpt-6.2-astra": 0.5
+   },
+   "difference": -0.075,
+   "difference_95": [
+    -0.1544,
+    -0.0017
+   ],
+   "agreement": 0.8636,
+   "kappa": 0.7284,
+   "critical_major_agreement": 0.8864
+  },
+  "qwen3.5-27b": {
+   "kind": "local",
+   "developer": "Alibaba",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.5347,
+    "gpt-6.2-astra": 0.5035
+   },
+   "difference": -0.0312,
+   "difference_95": [
+    -0.0754,
+    0.0115
+   ],
+   "agreement": 0.8438,
+   "kappa": 0.6873,
+   "critical_major_agreement": 0.8576
+  },
+  "qwen3.5-2b": {
+   "kind": "local",
+   "developer": "Alibaba",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.1215,
+    "gpt-6.2-astra": 0.1181
+   },
+   "difference": -0.0035,
+   "difference_95": [
+    -0.024,
+    0.0155
+   ],
+   "agreement": 0.9757,
+   "kappa": 0.8847,
+   "critical_major_agreement": 0.9167
+  },
+  "qwen3.5-4b": {
+   "kind": "local",
+   "developer": "Alibaba",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.2326,
+    "gpt-6.2-astra": 0.2431
+   },
+   "difference": 0.0104,
+   "difference_95": [
+    -0.021,
+    0.0426
+   ],
+   "agreement": 0.9201,
+   "kappa": 0.7798,
+   "critical_major_agreement": 0.875
+  },
+  "qwen3.5-9b": {
+   "kind": "local",
+   "developer": "Alibaba",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.3785,
+    "gpt-6.2-astra": 0.3576
+   },
+   "difference": -0.0208,
+   "difference_95": [
+    -0.0562,
+    0.0127
+   ],
+   "agreement": 0.9167,
+   "kappa": 0.8209,
+   "critical_major_agreement": 0.8854
+  },
+  "seed-x-ppo-7b": {
+   "kind": "local",
+   "developer": "ByteDance",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.4965,
+    "gpt-6.2-astra": 0.4687
+   },
+   "difference": -0.0278,
+   "difference_95": [
+    -0.0659,
+    0.0118
+   ],
+   "agreement": 0.8889,
+   "kappa": 0.7777,
+   "critical_major_agreement": 0.8646
+  },
+  "translategemma-12b": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.434,
+    "gpt-6.2-astra": 0.4097
+   },
+   "difference": -0.0243,
+   "difference_95": [
+    -0.0651,
+    0.0175
+   ],
+   "agreement": 0.8854,
+   "kappa": 0.7652,
+   "critical_major_agreement": 0.8611
+  },
+  "translategemma-27b": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.4896,
+    "gpt-6.2-astra": 0.4375
+   },
+   "difference": -0.0521,
+   "difference_95": [
+    -0.0952,
+    -0.0109
+   ],
+   "agreement": 0.8576,
+   "kappa": 0.7145,
+   "critical_major_agreement": 0.8611
+  },
+  "translategemma-4b": {
+   "kind": "local",
+   "developer": "Google",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.2951,
+    "gpt-6.2-astra": 0.2326
+   },
+   "difference": -0.0625,
+   "difference_95": [
+    -0.1018,
+    -0.0249
+   ],
+   "agreement": 0.9028,
+   "kappa": 0.751,
+   "critical_major_agreement": 0.875
+  }
+ },
+ "vendors": {
+  "Anthropic": {
+   "systems": [
+    "claude-fable-5-2",
+    "claude-haiku-5-5",
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "error_free": {
+    "claude-fable-5-2": 0.8602,
+    "gpt-6.2-astra": 0.8047
+   },
+   "difference": -0.0555
+  },
+  "DeepL": {
+   "systems": [
+    "deepl-api"
+   ],
+   "error_free": {
+    "claude-fable-5-2": 0.7118,
+    "gpt-6.2-astra": 0.6632
+   },
+   "difference": -0.0486
+  },
+  "Google": {
+   "systems": [
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "gemini-4-hydrogen",
+    "gemini-4-neon"
+   ],
+   "error_free": {
+    "claude-fable-5-2": 0.9245,
+    "gpt-6.2-astra": 0.8802
+   },
+   "difference": -0.0443
+  },
+  "OpenAI": {
+   "systems": [
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "error_free": {
+    "claude-fable-5-2": 0.9132,
+    "gpt-6.2-astra": 0.8941
+   },
+   "difference": -0.0191
+  },
+  "local": {
+   "systems": [
+    "apple-foundation-models",
+    "apple-foundation-models-permissive",
+    "apple-translation",
+    "eurollm-22b-instruct-2512",
+    "gemma-4-12b-it",
+    "gemma-4-31b-it",
+    "gemma-4-e2b-it",
+    "gemma-4-e4b-it",
+    "hy-mt2-1.8b",
+    "hy-mt2-30b-a3b",
+    "hy-mt2-7b",
+    "index-translate-2b",
+    "index-translate-35b-a3b-preview",
+    "index-translate-9b",
+    "plamo-3-translate-0.8b",
+    "plamo-3-translate-2b",
+    "plamo-3-translate-31b",
+    "plamo-3-translate-8b",
+    "qwen-mt-lumen",
+    "qwen3.5-27b",
+    "qwen3.5-2b",
+    "qwen3.5-4b",
+    "qwen3.5-9b",
+    "seed-x-ppo-7b",
+    "translategemma-12b",
+    "translategemma-27b",
+    "translategemma-4b"
+   ],
+   "error_free": {
+    "claude-fable-5-2": 0.4602,
+    "gpt-6.2-astra": 0.4277
+   },
+   "difference": -0.0325
+  }
+ },
+ "own_vendor": {
+  "claude-fable-5-2": {
+   "vendor": "Anthropic",
+   "own_systems": [
+    "claude-fable-5-2",
+    "claude-haiku-5-5",
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "own_minus_other_judge": 0.0556,
+   "others_minus_other_judge": 0.0328,
+   "excess": 0.0228
+  },
+  "gpt-6.2-astra": {
+   "vendor": "OpenAI",
+   "own_systems": [
+    "gpt-6-luna",
+    "gpt-6.1-terra",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+   ],
+   "own_minus_other_judge": -0.019,
+   "others_minus_other_judge": -0.0368,
+   "excess": 0.0178
+  }
+ }
+}
