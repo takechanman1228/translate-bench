@@ -404,8 +404,7 @@ dl.meta dd { margin: 0; overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .82rem; padding: 1.2rem 0 2rem; }
 footer a { color: var(--text-2); }
 .footer-link { border: 0; padding: 0; background: transparent; color: var(--text-2); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
-.analytics-notice { background: var(--panel); border-bottom: 1px solid var(--rule); }
-.analytics-notice-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; padding-bottom: .6rem; font-size: .86rem; }
+.analytics-notice { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; border-top: 1px solid var(--rule); padding-top: .75rem; color: var(--text-2); }
 .analytics-notice p { margin: 0; }
 .analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .privacy-copy { max-width: 48rem; padding-top: 1rem; padding-bottom: 3rem; }

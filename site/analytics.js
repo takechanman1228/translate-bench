@@ -12,7 +12,6 @@
   const decline = document.getElementById("analytics-decline");
   const settings = document.getElementById("analytics-settings");
   let tagAdded = false;
-  let openedFromSettings = false;
 
   function showNotice(show) {
     notice.hidden = !show;
@@ -59,17 +58,15 @@
   function savePreference(preference) {
     try { localStorage.setItem(preferenceKey, preference); } catch { /* Storage may be disabled. */ }
     applyPreference(preference);
-    const focusTarget = openedFromSettings ? settings : document.getElementById("main");
-    openedFromSettings = false;
-    focusTarget.focus();
+    settings.focus({ preventScroll: true });
   }
 
   allow.addEventListener("click", () => savePreference("allow"));
   decline.addEventListener("click", () => savePreference("decline"));
   settings.addEventListener("click", () => {
-    openedFromSettings = true;
-    showNotice(true);
-    allow.focus();
+    const opening = notice.hidden;
+    showNotice(opening);
+    if (opening) allow.focus();
   });
   window.addEventListener("storage", (event) => {
     if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {

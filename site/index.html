@@ -37,15 +37,6 @@
     </nav>
   </div>
 </header>
-<aside class="analytics-notice" id="analytics-notice" aria-label="Analytics privacy" hidden>
-  <div class="wrap analytics-notice-row">
-    <p>Allow Google Analytics to use cookies to measure visits and traffic sources? <a href="privacy.html">Privacy policy</a></p>
-    <div class="analytics-actions">
-      <button type="button" class="iconbtn" id="analytics-allow">Allow analytics</button>
-      <button type="button" class="iconbtn" id="analytics-decline">Decline analytics</button>
-    </div>
-  </div>
-</aside>
 <main id="main" class="wrap" tabindex="-1">
   <noscript><p>This page needs JavaScript. The same numbers are in <a href="https://github.com/takechanman1228/translate-bench/tree/main/results">results/</a> (scores, judges and hard cases), and <code>translate-bench leaderboard</code> prints the table.</p></noscript>
   <div id="app"></div>
@@ -62,6 +53,13 @@
       <span id="analytics-settings-link" hidden> · <button type="button" class="footer-link" id="analytics-settings" aria-controls="analytics-notice" aria-expanded="false">Analytics settings</button></span> ·
       CC BY 4.0 / Apache-2.0
     </p>
+    <aside class="analytics-notice" id="analytics-notice" aria-label="Analytics privacy" hidden>
+      <p>Allow Google Analytics cookies to measure visits and traffic sources?</p>
+      <div class="analytics-actions">
+        <button type="button" class="iconbtn" id="analytics-allow">Allow analytics</button>
+        <button type="button" class="iconbtn" id="analytics-decline">Decline analytics</button>
+      </div>
+    </aside>
   </div>
 </footer>
 <div class="tooltip" id="tooltip" role="status" hidden></div>
