@@ -924,8 +924,7 @@
   function intro() {
     return h("div", { class: "hero" },
       h("h1", null, "Which models translate best?"),
-      h("p", { class: "lede intro" }, `${D.counts.systems} models and services · ${D.languages.length} languages paired with English · `,
-        h("a", { href: "https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/" }, "Towards Data Science article")));
+      h("p", { class: "lede intro" }, `${D.counts.systems} models and services · ${D.languages.length} languages paired with English.`));
   }
   // The number of sentences and passages per direction, for the methodology page.
   const PER_DIR = { s: Math.max(...SYS.map((x) => (cell(x.id, "s", D.directions[0]) || [])[6] || 0)), p: Math.max(...SYS.map((x) => (cell(x.id, "p", D.directions[0]) || [])[6] || 0)) };
