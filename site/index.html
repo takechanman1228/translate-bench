@@ -13,9 +13,9 @@
   // Apply a saved theme before the page paints.
   try { const t = localStorage.getItem("tb-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
+<script defer src="analytics.js?v=2"></script>
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
-<script defer src="analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,11 +54,8 @@
       CC BY 4.0 / Apache-2.0
     </p>
     <aside class="analytics-notice" id="analytics-notice" aria-label="Analytics privacy" hidden>
-      <p>Allow Google Analytics cookies to measure visits and traffic sources?</p>
-      <div class="analytics-actions">
-        <button type="button" class="iconbtn" id="analytics-allow">Allow analytics</button>
-        <button type="button" class="iconbtn" id="analytics-decline">Decline analytics</button>
-      </div>
+      <p id="analytics-status" role="status"></p>
+      <button type="button" class="iconbtn" id="analytics-toggle">Turn off analytics</button>
     </aside>
   </div>
 </footer>

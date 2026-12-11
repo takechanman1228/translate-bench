@@ -4,14 +4,18 @@
   const measurementId = "G-ZG67HLS3XN";
   const siteOrigin = "https://takechanman1228.github.io";
   const sitePath = "/translate-bench/";
-  const preferenceKey = "tb-analytics-consent";
+  const preferenceKey = "tb-analytics-preference";
   const disableFlag = `ga-disable-${measurementId}`;
   const cookiePrefix = "tb";
   const notice = document.getElementById("analytics-notice");
-  const allow = document.getElementById("analytics-allow");
-  const decline = document.getElementById("analytics-decline");
+  const status = document.getElementById("analytics-status");
+  const toggle = document.getElementById("analytics-toggle");
   const settings = document.getElementById("analytics-settings");
+  // An earlier, cached page may still reference this script without the new controls.
+  if (!toggle) return;
+
   let tagAdded = false;
+  let enabled;
 
   function showNotice(show) {
     notice.hidden = !show;
@@ -42,7 +46,8 @@
   }
 
   function applyPreference(preference) {
-    if (preference === "allow") {
+    enabled = preference !== "decline";
+    if (enabled) {
       startAnalytics();
     } else {
       window[disableFlag] = true;
@@ -52,21 +57,19 @@
         }
       }
     }
-    showNotice(preference !== "allow" && preference !== "decline");
+    status.textContent = enabled ? "Analytics is on for this browser." : "Analytics is off for this browser.";
+    toggle.textContent = enabled ? "Turn off analytics" : "Turn on analytics";
   }
 
-  function savePreference(preference) {
+  toggle.addEventListener("click", () => {
+    const preference = enabled ? "decline" : "allow";
     try { localStorage.setItem(preferenceKey, preference); } catch { /* Storage may be disabled. */ }
     applyPreference(preference);
-    settings.focus({ preventScroll: true });
-  }
-
-  allow.addEventListener("click", () => savePreference("allow"));
-  decline.addEventListener("click", () => savePreference("decline"));
+  });
   settings.addEventListener("click", () => {
     const opening = notice.hidden;
     showNotice(opening);
-    if (opening) allow.focus();
+    if (opening) toggle.focus();
   });
   window.addEventListener("storage", (event) => {
     if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {
