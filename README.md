@@ -4,6 +4,8 @@ A benchmark of machine translation for local models and cloud services. Every sy
 
 **[Open the leaderboard](https://takechanman1228.github.io/translate-bench/)** to see all results and filter them by language.
 
+[Read the benchmark write-up on Towards Data Science](https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/).
+
 ![Overall score of the 39 systems that have one, local in blue and cloud in orange](docs/overall.svg)
 
 ## What was measured
