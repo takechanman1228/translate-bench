@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Translate Bench</title>
 <meta name="description" content="Which models translate best? Compare local models and cloud services by translation quality, language, and memory.">
+<meta name="google-site-verification" content="7_4mWaXEUUCwCIwGVUWgM2P7TwdakG94-gaM72T2rrM">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='3' width='3' height='10' rx='1' fill='%232a78d6'/%3E%3Crect x='6.5' y='1' width='3' height='12' rx='1' fill='%23eb6834'/%3E%3Crect x='12' y='5' width='3' height='8' rx='1' fill='%232a78d6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -14,6 +15,7 @@
 </script>
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
+<script defer src="analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +37,15 @@
     </nav>
   </div>
 </header>
+<aside class="analytics-notice" id="analytics-notice" aria-label="Analytics privacy" hidden>
+  <div class="wrap analytics-notice-row">
+    <p>Allow Google Analytics to use cookies to measure visits and traffic sources? <a href="privacy.html">Privacy policy</a></p>
+    <div class="analytics-actions">
+      <button type="button" class="iconbtn" id="analytics-allow">Allow analytics</button>
+      <button type="button" class="iconbtn" id="analytics-decline">Decline analytics</button>
+    </div>
+  </div>
+</aside>
 <main id="main" class="wrap" tabindex="-1">
   <noscript><p>This page needs JavaScript. The same numbers are in <a href="https://github.com/takechanman1228/translate-bench/tree/main/results">results/</a> (scores, judges and hard cases), and <code>translate-bench leaderboard</code> prints the table.</p></noscript>
   <div id="app"></div>
@@ -47,6 +58,8 @@
       <a href="https://github.com/takechanman1228/translate-bench#citation">How to cite</a> ·
       <a href="https://github.com/takechanman1228/translate-bench">GitHub</a> ·
       <a href="https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/">Towards Data Science article</a> ·
+      <a href="privacy.html">Privacy</a>
+      <span id="analytics-settings-link" hidden> · <button type="button" class="footer-link" id="analytics-settings" aria-controls="analytics-notice" aria-expanded="false">Analytics settings</button></span> ·
       CC BY 4.0 / Apache-2.0
     </p>
   </div>

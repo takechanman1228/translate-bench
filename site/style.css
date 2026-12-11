@@ -1,4 +1,4 @@
-/* Translate Bench leaderboard and dashboard. No build step, no external requests. */
+/* Translate Bench leaderboard and dashboard. No build step. */
 :root {
   color-scheme: light;
   --bg: #f9f9f7;
@@ -403,6 +403,12 @@ dl.meta dt { color: var(--muted); }
 dl.meta dd { margin: 0; overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .82rem; padding: 1.2rem 0 2rem; }
 footer a { color: var(--text-2); }
+.footer-link { border: 0; padding: 0; background: transparent; color: var(--text-2); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.analytics-notice { background: var(--panel); border-bottom: 1px solid var(--rule); }
+.analytics-notice-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; padding-bottom: .6rem; font-size: .86rem; }
+.analytics-notice p { margin: 0; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.privacy-copy { max-width: 48rem; padding-top: 1rem; padding-bottom: 3rem; }
 
 @media (max-width: 640px) {
   body { font-size: 14px; }
