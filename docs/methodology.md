@@ -1,6 +1,6 @@
 # Methodology
 
-How each number on the [leaderboard](https://takechanman1228.github.io/translate-bench/) was made, and where its data is in this repository.
+How each number on the [leaderboard](https://translatebench.com/) was made, and where its data is in this repository.
 
 | Leaderboard column | Section | Data |
 | --- | --- | --- |

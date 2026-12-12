@@ -2,8 +2,8 @@
   "use strict";
 
   const measurementId = "G-ZG67HLS3XN";
-  const siteOrigin = "https://takechanman1228.github.io";
-  const sitePath = "/translate-bench/";
+  const siteOrigin = "https://translatebench.com";
+  const sitePath = "/";
   const preferenceKey = "tb-analytics-preference";
   const disableFlag = `ga-disable-${measurementId}`;
   const cookiePrefix = "tb";

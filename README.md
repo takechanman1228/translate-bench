@@ -2,7 +2,7 @@
 
 A benchmark of machine translation for local models and cloud services. Every system translates the same texts and is scored the same way, for quality, speed and memory.
 
-**[Open the leaderboard](https://takechanman1228.github.io/translate-bench/)** to see all results and filter them by language.
+**[Open the leaderboard](https://translatebench.com/)** to see all results and filter them by language.
 
 [Read the benchmark write-up on Towards Data Science](https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/).
 
