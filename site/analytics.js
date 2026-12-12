@@ -7,20 +7,8 @@
   const preferenceKey = "tb-analytics-preference";
   const disableFlag = `ga-disable-${measurementId}`;
   const cookiePrefix = "tb";
-  const notice = document.getElementById("analytics-notice");
-  const status = document.getElementById("analytics-status");
   const toggle = document.getElementById("analytics-toggle");
-  const settings = document.getElementById("analytics-settings");
-  // An earlier, cached page may still reference this script without the new controls.
-  if (!toggle) return;
-
   let tagAdded = false;
-  let enabled;
-
-  function showNotice(show) {
-    notice.hidden = !show;
-    settings.setAttribute("aria-expanded", String(show));
-  }
 
   function startAnalytics() {
     if (location.origin !== siteOrigin || !location.pathname.startsWith(sitePath)) return;
@@ -46,9 +34,14 @@
   }
 
   function applyPreference(preference) {
-    enabled = preference !== "decline";
+    const enabled = preference !== "decline";
+    if (toggle) {
+      toggle.checked = enabled;
+      document.getElementById("analytics-state").textContent = enabled ? "On" : "Off";
+    }
     if (enabled) {
-      startAnalytics();
+      // The privacy page only manages the preference. Never measure visits to it.
+      if (document.getElementById("app")) startAnalytics();
     } else {
       window[disableFlag] = true;
       if (location.origin === siteOrigin) {
@@ -57,28 +50,35 @@
         }
       }
     }
-    status.textContent = enabled ? "Analytics is on for this browser." : "Analytics is off for this browser.";
-    toggle.textContent = enabled ? "Turn off analytics" : "Turn on analytics";
   }
 
-  toggle.addEventListener("click", () => {
-    const preference = enabled ? "decline" : "allow";
-    try { localStorage.setItem(preferenceKey, preference); } catch { /* Storage may be disabled. */ }
+  function syncPreference() {
+    let preference = null;
+    try { preference = localStorage.getItem(preferenceKey); } catch { /* Storage may be disabled. */ }
     applyPreference(preference);
-  });
-  settings.addEventListener("click", () => {
-    const opening = notice.hidden;
-    showNotice(opening);
-    if (opening) toggle.focus();
-  });
+  }
+
+  if (toggle) {
+    toggle.closest("label").hidden = false;
+    toggle.addEventListener("change", () => {
+      const error = document.getElementById("analytics-error");
+      try {
+        localStorage.setItem(preferenceKey, toggle.checked ? "allow" : "decline");
+        error.hidden = true;
+      } catch {
+        error.hidden = false;
+      }
+      syncPreference();
+    });
+  }
   window.addEventListener("storage", (event) => {
     if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {
-      applyPreference(event.newValue);
+      syncPreference();
     }
   });
-
-  let preference = null;
-  try { preference = localStorage.getItem(preferenceKey); } catch { /* Storage may be disabled. */ }
-  document.getElementById("analytics-settings-link").hidden = false;
-  applyPreference(preference);
+  // The back button can restore a leaderboard that predates the latest choice.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) syncPreference();
+  });
+  syncPreference();
 })();

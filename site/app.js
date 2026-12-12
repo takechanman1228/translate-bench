@@ -1950,6 +1950,11 @@
       h("div", { class: "analysis-links" },
         h("a", { href: hashFor("compare") }, "Compare models"),
         h("a", { href: hashFor("metrics") }, "Metric agreement")),
+      h("h2", null, "How to cite"),
+      h("p", null, "takechanman1228 (2026). ",
+        h("cite", null, "Translate Bench v0.1: a benchmark of machine translation for local models and cloud services."),
+        " ", h("a", { href: REPO }, REPO)),
+      h("a", { href: doc("CITATION.cff") }, "Citation file (CITATION.cff)"),
     ];
   }
 
