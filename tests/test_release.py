@@ -106,6 +106,34 @@ class ReleaseTest(unittest.TestCase):
         r.update(status="failed", comet22=None, chrf_stats=None, output_sha256=None, metricx24_ref=None,
                  metricx24_qe=None, failure="missing")
 
+    def test_compare_uses_listed_systems_for_ranks_and_default_leaders(self):
+        old, new = "gpt-6.2-astra", "gpt-6.3-astra"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_release(Path(tmp) / "release", with_summary=False)
+            registry = schema.read_json(root / schema.REGISTRY)
+            cloud = next(s for s in registry["systems"] if s["id"] == "cloud-a")
+            cloud["id"] = old
+            (root / schema.SCORES / "cloud-a.jsonl").rename(root / schema.SCORES / f"{old}.jsonl")
+            schema.write_json(root / schema.REGISTRY, registry)
+            rows = [r for r in self.release.rows["cloud-a"] if r["direction"] == "en-ja"]
+            submission = self.submit(Path(tmp) / "submission", rows)
+            historical = compare.run(root, submission)
+            self.assertIn(old, {c["system"] for c in historical["comparisons"]})
+            self.assertEqual(historical["rank"], 2)
+
+            registry["systems"].append(dict(cloud, id=new))
+            (root / schema.SCORES / f"{new}.jsonl").write_bytes(
+                (root / schema.SCORES / "deepl-api.jsonl").read_bytes())
+            schema.write_json(root / schema.REGISTRY, registry)
+            current = compare.run(root, submission)
+            explicit = compare.run(root, submission, against=[old])
+
+        self.assertEqual(current["ranked"], len(registry["systems"]))
+        self.assertEqual(current["rank"], 1)
+        self.assertNotIn(old, {c["system"] for c in current["comparisons"]})
+        self.assertEqual([c["system"] for c in explicit["comparisons"]], [old])
+        self.assertEqual(explicit["ranked"], current["ranked"])
+
     def test_compare_partial_coverage(self):
         # Two directions; 5 sentences of the first one are missing, so only ja-en is ranked.
         rows = [dict(r) for r in self.release.rows["cloud-a"] if r["direction"] in ("en-ja", "ja-en")]

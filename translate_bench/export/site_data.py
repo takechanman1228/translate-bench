@@ -32,6 +32,7 @@ from pathlib import Path
 
 from translate_bench import aggregate, judge_results, ltb, overall, schema
 from translate_bench.export.facts import REFERENCE, Facts, JudgeV1
+from translate_bench.listing import REPLACEMENTS, listed_ids
 
 OUT = Path("site") / "data.js"
 SCHEMA = "translate-bench/site@1"
@@ -350,26 +351,34 @@ def sources(root):
 def build(root):
     facts = Facts(root)
     cells, items, item_docs, scores, boot = cells_and_items(facts)
+    listed = listed_ids(facts.systems)
     families = {}
-    for sid, s in facts.systems.items():
+    for sid in listed:
+        s = facts.systems[sid]
         if s["kind"] == "local" and s.get("parameters"):
             families.setdefault(s["family"], []).append(sid)
     families = {f: sorted(m, key=lambda x: facts.systems[x]["parameters"])
                 for f, m in families.items() if len(m) > 1}
-    counts = Counter(s["kind"] for s in facts.systems.values())
+    counts = Counter(facts.systems[sid]["kind"] for sid in listed)
     hard = hard_cases(root)
     totals = overall_entries(root)
+
+    def entry(sid):
+        return dict(system_meta(facts, sid), ltb=hard.get(sid), overall=totals.get(sid))
+
+    # Keep old permalinks readable without including past systems in any ranking or picker.
+    archived = [dict(entry(sid), replacement=REPLACEMENTS[sid]) for sid in facts.systems if sid not in listed]
     return dict(
         schema=SCHEMA, release=schema.RELEASE, sources=sources(root),
         machine=facts.speed["machine"],
-        counts=dict(systems=len(facts.systems), local=counts["local"], cloud=counts["cloud"],
+        counts=dict(systems=len(listed), local=counts["local"], cloud=counts["cloud"],
                     directions=len(schema.DIRECTIONS),
                     items=len(schema.DIRECTIONS) * sum(schema.CELL_SIZE.values())),
         languages=[dict(code=k, name=schema.LANGUAGE_NAMES[k]) for k in schema.LANGUAGES],
         directions=list(schema.DIRECTIONS),
         bootstrap=dict(description=facts.summary["bootstrap"]["description"], draws=boot["draws"],
                        seed_string=boot["seed_string"]),
-        systems=[dict(system_meta(facts, sid), ltb=hard.get(sid), overall=totals.get(sid)) for sid in facts.systems],
+        systems=[entry(sid) for sid in listed], archived=archived,
         hard_cases=hard_cases_meta(root),
         measured=measured(facts, root),
         overall_rule=overall_rule(root),

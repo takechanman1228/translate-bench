@@ -28,6 +28,7 @@
   const LANG = Object.fromEntries(D.languages.map((l) => [l.code, l.name]));
   LANG.en = "English";
   const SYS = D.systems;
+  const ARCHIVE = new Map((D.archived || []).map((s) => [s.id, s]));
   const BY = Object.fromEntries(SYS.map((s) => [s.id, s]));
   // The judge comes with per-cell counts, so it follows the filters like the scores.
   const J = D.judge;
@@ -186,7 +187,6 @@
   // Compare starts with the top local and the top cloud system on the Overall score, and DeepL API (the judge's
   // baseline). A system with two measured generations opens the pair with the older one as baseline.
   const VERSION_PAIRS = [
-    ["gpt-6.2-astra", "gpt-6.3-astra"],
     ...["1.8b", "7b", "30b-a3b"].map((size) => ["hy-mt2-" + size, "hy-mt3-" + size]),
   ];
   const topOverall = (kind) => SYS.filter((s) => s.kind === kind && s.overall && isNum(s.overall.overall))
@@ -345,9 +345,9 @@
     return r ? { v: r.seconds, ref: true } : { v: null };
   }
 
-  function rowsFor(s) {
+  function rowsFor(s, systems = SYS) {
     const sc = scopeOf(s);
-    return SYS.map((sys) => {
+    return systems.map((sys) => {
       const c = measure(sys.id, sc, 0);
       let scored = 0, attempted = 0;
       for (const d of sc.dirs) for (const t of sc.types) {
@@ -675,7 +675,11 @@
   // Column help, shown as a tooltip on hover and on keyboard focus of the header.
   const REF = BY[J.reference].name;
   // Who grades: the judge and the hard-case verifier are language models, and both are also ranked systems here.
+  const joinAnd = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] || "");
   const RANKED = (name) => SYS.some((s) => s.name === name);
+  const rankedGraders = [...EF_NAMES, HARD.verifier].filter(RANKED);
+  const graderNote = rankedGraders.length
+    ? ` ${joinAnd(rankedGraders)} also ${rankedGraders.length === 1 ? "appears" : "appear"} on the leaderboard.` : "";
   const JUDGE_NOTE = `The judge, ${J.model_name}, is ${RANKED(J.model_name) ? "also one of the ranked systems" : "a language model"}.`;
   // Error-free's judges: "the mean of Claude Fable 5.2 and GPT-6.2 Astra, two judges from different vendors".
   const EF_VENDORS = new Set(EF_JUDGES.map((j) => ((J2 && J2.own_vendor && J2.own_vendor[j.model]) || {}).vendor).filter(Boolean));
@@ -698,7 +702,7 @@
   // Overall has no interval of its own: below this many points two systems are not told apart.
   const CLOSE = 3;
   const COLUMN_HELP = {
-    overall: `Mean of COMET-22 × 100, the error-free share (%) and the hard-case pass rate (%); a system below ${D.directions.length} directions (at least ${MIN_DIRS}) is scored over the directions it covers. With one language selected, that language's own score (both directions, both text types). Error-free is ${EF_WHO}; hard cases are verified by ${HARD.verifier}${[...EF_NAMES, HARD.verifier].every(RANKED) ? `. All ${["", "", "two", "three", "four"][EF_NAMES.length + 1] || EF_NAMES.length + 1} are also ranked here` : ""}. No interval: gaps under about ${CLOSE} points are not distinguishable. Quality only: speed and memory are not part of it.`,
+    overall: `Mean of COMET-22 × 100, the error-free share (%) and the hard-case pass rate (%); a system below ${D.directions.length} directions (at least ${MIN_DIRS}) is scored over the directions it covers. With one language selected, that language's own score (both directions, both text types). Error-free is ${EF_WHO}; hard cases are verified by ${HARD.verifier}.${graderNote} No interval: gaps under about ${CLOSE} points are not distinguishable. Quality only: speed and memory are not part of it.`,
     comet: "Learned quality metric that compares the translation with a reference. Sentences and passages count 50:50; higher is better.",
     delta: "COMET-22 difference to the top COMET-22 system in this selection, with the paired 95% interval.",
     mx: "A second learned metric, as an error score from 0 to 25; lower is better.",
@@ -748,7 +752,6 @@
   // The Overall score with its three pillars, as tooltip lines; below 18 directions they are means over the
   // directions a system covers.
   const NDIR = D.directions.length;
-  const joinAnd = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}` : xs[0] || "");
   const langList = (codes) => joinAnd(codes.map((c) => LANG[c] || c));
   // ", mean of two judges" after the error-free pillar.
   const EF_MEAN = EF_JUDGES.length > 1 ? `, mean of ${EF_JUDGES.length === 2 ? "two" : EF_JUDGES.length} judges` : "";
@@ -1245,13 +1248,24 @@
   }
   const swatch = (color) => h("i", { class: "sw", style: "background:" + color, "aria-hidden": "true" });
   function viewCompare() {
-    const picked = st.sys.split(",").filter((x) => BY[x]).slice(0, 4);
+    const requested = st.sys.split(",");
+    const picked = requested.filter((x) => BY[x]).slice(0, 4);
+    // A bookmarked comparison with a retired version must never silently pick a different opponent.
+    const old = ARCHIVE.get(requested.find((id) => ARCHIVE.has(id)));
+    if (picked.length < 2 && old) {
+      return [h("h1", null, "Comparison archived"),
+        h("p", null, "This comparison includes a model that has left the leaderboard."),
+        h("p", null, h("a", { href: hashFor("system", { id: old.replacement, sys: DEFAULT.sys }) },
+          "View " + BY[old.replacement].name)),
+        h("a", { href: "#compare" }, "Choose models to compare")];
+    }
     while (picked.length < 2) picked.push(SYS.find((s) => !picked.includes(s.id)).id);
     const mkey = METRIC[st.metric] ? st.metric : "comet";
     const metric = METRIC[mkey];
     const type = metric.by === "hard" ? "overall" : st.type;
     const out = [h("p", { class: "back" }, h("a", { href: hashFor("leaderboard", { sys: DEFAULT.sys, metric: DEFAULT.metric }) }, "← Leaderboard")),
       h("h1", null, "Compare")];
+    if (old) out.push(h("p", { class: "note" }, "This link included an archived model. Only current models are compared below."));
     const pickers = h("div", { class: "pickers" }, [0, 1, 2, 3].map((i) => h("div", { class: "field" },
       h("label", { class: "lbl", for: "pick-" + i }, i === 0 ? "Baseline" : `System ${i + 1}`),
       h("select", {
@@ -1765,7 +1779,7 @@
       const own = EF_JUDGES.map((j) => ({ name: j.model_name, e: (J2.own_vendor || {})[j.model] })).filter((x) => x.e && isNum(x.e.excess));
       const about = own.length ? Math.round(100 * mean(own.map((x) => x.e.excess))) : null;
       out.push(h("p", { class: "note" },
-        `Error-free is the mean of ${EF_NAMES.join(" and ")}. On ${agree.n.toLocaleString("en")} judged translations of all systems, they agree on whether a translation is error-free in ${pct(agree.agreement)} of cases (Cohen's kappa ${fx(agree.kappa, 2)}).`
+        `Error-free is the mean of ${EF_NAMES.join(" and ")}. On ${agree.n.toLocaleString("en")} judged translations across the full archive, they agree on whether a translation is error-free in ${pct(agree.agreement)} of cases (Cohen's kappa ${fx(agree.kappa, 2)}).`
         + (own.length ? ` Relative to the other judge, each rates its own vendor's systems about ${plural(about, "point")} more favourably than other systems (${own.map((x) => `${x.name} on ${x.e.vendor} ${signed(100 * x.e.excess, 1)}`).join(", ")}).` : "")));
     }
 
@@ -1789,7 +1803,8 @@
   // One system
 
   function viewSystem() {
-    const sys = BY[st.id];
+    const archived = ARCHIVE.get(st.id);
+    const sys = BY[st.id] || archived;
     if (!sys) return [h("h1", null, "System not found"), h("p", null, h("a", { href: "#leaderboard" }, "Back to the leaderboard"))];
     const items = [
       ["Developer", devName(sys) === sys.name ? null : devName(sys)], ["Kind", sys.kind === "local" ? "Local" : "Cloud"], ["Family", sys.family === sys.developer ? null : sys.family],
@@ -1819,7 +1834,7 @@
     // other default columns. Ranks: the Overall score among the systems with one, COMET-22 among full coverage.
     const sAll = { ...DEFAULT };
     const rows = rowsFor(sAll);
-    const me = rows.find((r) => r.id === sys.id);
+    const me = archived ? rowsFor(sAll, [sys])[0] : rows.find((r) => r.id === sys.id);
     const ranked = rows.filter((r) => r.full).sort((a, b) => b.comet - a.comet);
     const pos = ranked.findIndex((r) => r.id === sys.id);
     const byOverall = rows.filter((r) => isNum(r.overall)).sort((a, b) => b.overall - a.overall || b.comet - a.comet);
@@ -1842,7 +1857,7 @@
     if (oe) {
       const cov = oe.coverage < NDIR ? ` · mean over ${oe.coverage} of ${NDIR} directions (no ${langList(oe.missing_languages)})` : " · mean of the three pillars";
       overallTile = isNum(oe.overall)
-        ? tile("Overall ↑", fx(oe.overall, 1), `rank ${oPos + 1} of ${byOverall.length}${cov}`, COLUMN_HELP.overall)
+        ? tile("Overall ↑", fx(oe.overall, 1), archived ? "Archived score" : `rank ${oPos + 1} of ${byOverall.length}${cov}`, COLUMN_HELP.overall)
         : tile("Overall ↑", "—", `No Overall score: ${noOverallReason(me)}`, COLUMN_HELP.overall);
     }
     // Error-free: the mean of the judges over every direction it covers, with each judge's share under it (the
@@ -1857,7 +1872,7 @@
     const hardTile = HAS_HARD ? tile("Hard cases ↑", hard ? pct(hard.rate, 1) : "—", hardSub, COLUMN_HELP.hard) : null;
     const tiles = h("div", { class: "tiles sys" },
       overallTile,
-      tile("COMET-22 ↑", c3(me.comet), me.full ? `rank ${pos + 1} of ${ranked.length} on COMET-22` : partialSub, `COMET-22 ${fx(me.comet, 4)}`),
+      tile("COMET-22 ↑", c3(me.comet), archived ? null : me.full ? `rank ${pos + 1} of ${ranked.length} on COMET-22` : partialSub, `COMET-22 ${fx(me.comet, 4)}`),
       tile("Error-free ↑", isNum(me.ef) ? pct(me.ef, 1) : "—", efSub, COLUMN_HELP.ef),
       hardTile,
       tile("MetricX-24 ↓", fx(me.mx, 3), partialSub),
@@ -1921,7 +1936,9 @@
     return [h("p", { class: "back" }, h("a", { href: hashFor("leaderboard", { id: "" }) }, "← Leaderboard")),
       h("div", { class: "titlebar" },
         h("h1", null, markedName(sys, h("span", null, sys.name)), " ", h("span", { class: "badge-kind kbar " + sys.kind }, sys.kind === "local" ? "Local" : "Cloud")),
-        h("a", { class: "btn", href: compareHref }, compareLabel)),
+        archived ? h("a", { class: "btn", href: hashFor("system", { id: archived.replacement }) },
+          "View " + BY[archived.replacement].name) : h("a", { class: "btn", href: compareHref }, compareLabel)),
+      archived ? h("p", { class: "note" }, "Archived result. This version is excluded from current rankings.") : null,
       tiles,
       h("h2", null, "By direction"),
       tableWrap("Scores by direction", h("table", { class: "bydir" },
@@ -1949,7 +1966,7 @@
       h("p", null, `Local models ran on one ${MACHINE}; cloud models ran through their vendors' clients. Memory is the peak the model's process used, so a computer needs more than that.`),
       h("h2", null, "What to keep in mind"),
       h("ul", { class: "method-caveats" },
-        h("li", null, `No human ratings. ${EF_NAMES.join(" and ")} judge the errors and ${HARD.verifier} checks the hard cases; all of them are also ranked here.`),
+        h("li", null, `No human ratings. ${EF_NAMES.join(" and ")} judge the errors and ${HARD.verifier} checks the hard cases.${graderNote}`),
         h("li", null, `A model that does not support every language is scored on the directions it supports; a badge such as 16/${NDIR} says how many.`),
         h("li", null, PORTUGUESE_NOTE.replace(/^\* /, "").replace("Overall here", "its Overall"))),
       h("p", { class: "method-links" }, h("a", { href: doc("docs/methodology.md") }, "Full methodology"),
@@ -1990,7 +2007,7 @@
       const el = app.querySelector(`[data-k="${CSS.escape(focusKey)}"]`);
       if (el) el.focus({ preventScroll: true });
     }
-    document.title = (view === "leaderboard" ? "" : (view === "system" ? (BY[st.id] ? BY[st.id].name : "System") : TITLES[view]) + " · ") + "Translate Bench";
+    document.title = (view === "leaderboard" ? "" : (view === "system" ? ((BY[st.id] || ARCHIVE.get(st.id))?.name || "System") : TITLES[view]) + " · ") + "Translate Bench";
   }
   // After a navigation: to the requested section, or to the top.
   function settle() {

@@ -52,7 +52,9 @@ class JudgeResultsTest(unittest.TestCase):
         from translate_bench import leaderboard
 
         table = leaderboard.table(ROOT, "error_free")
-        best = max((e for e in self.summary["errors"] if e["all"]["directions"] == 18),
+        self.assertNotIn("gpt-6.2-astra", {r["system"] for r in table["rows"] + table["not_covered"]})
+        best = max((e for e in self.summary["errors"] if e["all"]["directions"] == 18
+                    and e["system"] != "gpt-6.2-astra"),
                    key=lambda e: e["all"]["error_free"])
         self.assertEqual(table["rows"][0]["score"], best["all"]["error_free"])
         table = leaderboard.table(ROOT, "judge_preferred", pairs="en-ja", view="passage")
@@ -74,6 +76,9 @@ class JudgeResultsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "errors.json").write_text(json.dumps(mine))
             section = compare.judge_section(ROOT, tmp)
+            explicit = compare.judge_section(ROOT, tmp, against=["gpt-6.2-astra"])
+        self.assertNotIn("gpt-6.2-astra", {r["system"] for r in section["published"]})
+        self.assertIn("gpt-6.2-astra", {r["system"] for r in explicit["published"]})
         self.assertEqual(section["errors"]["result"]["error_free"], 0.5)
         self.assertIsNone(section["pairwise"])
         published = {r["system"]: r for r in section["published"]}

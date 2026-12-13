@@ -149,7 +149,10 @@ class PublishedOverallTest(unittest.TestCase):
     def test_counts_and_leaders(self):
         self.assertEqual(self.data["counts"], dict(systems=44, overall=43, full=36, partial=7, without_overall=1))
         order = overall.ranked(self.data)
-        expected = [("claude-fable-5-2", 80.4), ("gemini-4-neon", 78.8), ("gpt-6.2-astra", 77.5),
+        self.assertEqual(len(order), 42)
+        self.assertNotIn("gpt-6.2-astra", order)
+        self.assertEqual(self.data["systems"]["gpt-6.2-astra"]["overall"], 77.5)
+        expected = [("claude-fable-5-2", 80.4), ("gemini-4-neon", 78.8),
                     ("gpt-6.3-astra", 76.7), ("gemini-4-argon", 75.4), ("gpt-6.2-sol", 75.2),
                     ("gemini-4-hydrogen", 73.6),
                     ("claude-sonnet-5-5", 72.5), ("claude-opus-5-5", 72.2), ("gemini-3.8-flash", 69.1),
@@ -222,13 +225,16 @@ class PublishedOverallTest(unittest.TestCase):
         result = leaderboard.table(ROOT)
         self.assertEqual(result["metric"], "overall")
         self.assertEqual([r["system"] for r in result["rows"][:2]], ["claude-fable-5-2", "gemini-4-neon"])
-        self.assertEqual((len(result["rows"]), len(result["not_covered"])), (43, 1))
+        self.assertEqual((len(result["rows"]), len(result["not_covered"])), (42, 1))
+        self.assertNotIn("gpt-6.2-astra", {r["system"] for r in result["rows"] + result["not_covered"]})
+        self.assertIn("gpt-6.3-astra", {r["system"] for r in result["rows"]})
+        self.assertEqual([r["rank"] for r in result["rows"]], list(range(1, 43)))
         text = leaderboard.format_published_table(result)
         self.assertIn("| 1 | Claude Fable 5.2 | cloud | 80.4 | 0.8605 | 93.6% | 61.5% [54.8, 67.8] |", text)
-        self.assertIn("| 18 | PLaMo 3 Translate 31B (16/18) | local | 51.6 |", text)
+        self.assertIn("| 17 | PLaMo 3 Translate 31B (16/18) | local | 51.6 |", text)
         self.assertIn("Qwen-MT-Lumen (COMET-22 5/18, judge 5/18)", text)
         hard = leaderboard.table(ROOT, "hard_cases")
-        self.assertEqual(len(hard["rows"]), 44)
+        self.assertEqual(len(hard["rows"]), 43)
         self.assertEqual(hard["rows"][0]["system"], "claude-fable-5-2")
         self.assertEqual(next(r for r in hard["rows"] if r["system"] == "gemini-3.8-flash")["overall"], 69.1)
 
@@ -236,6 +242,7 @@ class PublishedOverallTest(unittest.TestCase):
         from translate_bench import leaderboard
 
         result = leaderboard.table(ROOT, pairs="en-ja")
+        self.assertNotIn("gpt-6.2-astra", {r["system"] for r in result["rows"] + result["not_covered"]})
         self.assertEqual(result["metric"], "comet22")  # a selection falls back to COMET-22
         row = next(r for r in result["rows"] if r["system"] == "gemma-4-31b-it")
         self.assertEqual((row["overall"], round(row["hard_cases"], 4)), (55.2, 0.0865))

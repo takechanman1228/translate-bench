@@ -1,4 +1,4 @@
-"""Draw docs/overall.svg, the Overall score of every system that has one (needs the `figures` extra: matplotlib).
+"""Draw docs/overall.svg, the Overall score of each ranked system (needs the `figures` extra: matplotlib).
 
     python -m pip install -e '.[figures]'
     python -m translate_bench.export.figures

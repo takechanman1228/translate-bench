@@ -6,16 +6,16 @@ A benchmark of machine translation for local models and cloud services. It compa
 
 [Read the benchmark write-up on Towards Data Science](https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/).
 
-![Overall score of the 43 systems that have one, local in blue and cloud in orange](docs/overall.svg)
+![Overall scores for the 42 ranked systems, local in blue and cloud in orange](docs/overall.svg)
 
 ## What was measured
 
-- The **44 systems** include 30 local configurations (including Gemma, Qwen, TranslateGemma, Index-Translate, PLaMo, Hy-MT2, Hy-MT3 and Apple Intelligence) and 14 cloud services (GPT, Claude, Gemini and DeepL). 43 systems have an Overall score.
+- The **43 systems on the leaderboard** include 30 local configurations (including Gemma, Qwen, TranslateGemma, Index-Translate, PLaMo, Hy-MT2, Hy-MT3 and Apple Intelligence) and 13 cloud services (GPT, Claude, Gemini and DeepL). 42 systems have an Overall score.
 - The **18 translation directions** pair English with Japanese, Simplified Chinese, Spanish, Korean, French, German, Brazilian Portuguese, Arabic and Indonesian in both directions.
 - The **3,960 standard items** include 200 news sentences (NTREX-128) and 20 longer passages (WMT) per direction. A separate set contains **208 hard cases** from the Last Translation Benchmark.
 - Local systems ran on one **Apple M6 with 32 GiB of memory**. Downloadable models used 4-bit weights.
 
-Compare [GPT-6.2 Astra and GPT-6.3 Astra](https://translatebench.com/#compare?sys=gpt-6.2-astra%2Cgpt-6.3-astra), or compare Hy-MT2 and Hy-MT3 at [1.8B](https://translatebench.com/#compare?sys=hy-mt2-1.8b%2Chy-mt3-1.8b), [7B](https://translatebench.com/#compare?sys=hy-mt2-7b%2Chy-mt3-7b) or [30B-A3B](https://translatebench.com/#compare?sys=hy-mt2-30b-a3b%2Chy-mt3-30b-a3b).
+Compare Hy-MT2 and Hy-MT3 at [1.8B](https://translatebench.com/#compare?sys=hy-mt2-1.8b%2Chy-mt3-1.8b), [7B](https://translatebench.com/#compare?sys=hy-mt2-7b%2Chy-mt3-7b) or [30B-A3B](https://translatebench.com/#compare?sys=hy-mt2-30b-a3b%2Chy-mt3-30b-a3b).
 
 ## How quality is scored
 
@@ -50,7 +50,7 @@ translate-bench evaluate --model my-model --base-url http://127.0.0.1:8080/v1 \
     --metrics chrf,comet22 --out private/runs/my-model
 ```
 
-This gives your model's COMET-22 and chrF++ and its rank among the published systems. It does not give an Overall score, because that also needs the two LLM judges and the hard cases. [Reproduce](docs/reproduce.md) has every step, including how to rerun a published system with its exact settings.
+This gives your model's COMET-22 and chrF++ and its rank among the listed systems. It does not give an Overall score, because that also needs the two LLM judges and the hard cases. [Reproduce](docs/reproduce.md) has every step, including how to rerun a published system with its exact settings.
 
 ## What is in this repository
 

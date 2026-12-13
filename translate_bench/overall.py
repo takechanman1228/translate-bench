@@ -40,6 +40,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from translate_bench import judge_results, ltb, schema
+from translate_bench.listing import listed_ids
 
 PATH = schema.RESULTS / "overall.json"
 SCHEMA = "translate-bench/overall@1"
@@ -218,9 +219,10 @@ def build(root):
 
 
 def ranked(data, members=None):
-    """Systems with an Overall score (of `members`, if given), highest first; ties go to the higher COMET-22."""
+    """Listed systems with an Overall score, highest first, with COMET-22 breaking ties."""
     systems = data["systems"]
-    pool = [s for s in systems if systems[s]["overall"] is not None and (members is None or s in members)]
+    pool = [s for s in listed_ids(systems) if systems[s]["overall"] is not None
+            and (members is None or s in members)]
     return sorted(pool, key=lambda s: (-systems[s]["overall"], -systems[s]["standard"], s))
 
 

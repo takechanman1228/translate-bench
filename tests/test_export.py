@@ -2,9 +2,11 @@
 
 import json
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from translate_bench.export import figures, site_data
+from translate_bench.listing import listed_ids
 from translate_bench.verify import differences
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +46,23 @@ class ExportTest(unittest.TestCase):
                     self.assertEqual(mine["n"], row["n"], (metric, view, row["system"]))
                     value = mine["preferred"] if stage == "pairwise" else mine["error_free"]
                     self.assertAlmostEqual(value, row["score"], places=4, msg=(metric, view, row["system"]))
+
+    def test_current_listing_and_archived_permalink(self):
+        old, new = "gpt-6.2-astra", "gpt-6.3-astra"
+        self.assertEqual(listed_ids(iter([old, "other"])), [old, "other"])
+        self.assertEqual(listed_ids(iter([new, "other", old])), [new, "other"])
+        data = site_data.parse((ROOT / site_data.OUT).read_text(encoding="utf-8"))
+        listed = [s["id"] for s in data["systems"]]
+        self.assertEqual(len(listed), 43)
+        self.assertEqual([data["counts"][k] for k in ("systems", "local", "cloud")], [43, 30, 13])
+        self.assertIn(new, listed)
+        self.assertNotIn(old, listed)
+        self.assertEqual([(s["id"], s["replacement"]) for s in data["archived"]], [(old, new)])
+        self.assertIn(old, data["cells"])
+        self.assertEqual(data["judge2"]["model"], old)
+        chart = ET.parse(ROOT / figures.OUT)
+        labels = [node.text for node in chart.iter("{http://www.w3.org/2000/svg}text")]
+        self.assertEqual([s for s in labels if s and "Astra" in s], ["GPT-6.3 Astra (OpenAI)"])
 
     def test_figure_labels(self):
         apple = dict(name="Apple Intelligence on-device model (Foundation Models)", developer="Apple")

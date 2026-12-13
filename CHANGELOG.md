@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 (2026-12-12)
+
+- The leaderboard, chart and CLI now show GPT-6.3 Astra as the sole Astra translation system. The 43 listed systems include 30 local and 13 cloud systems, with 42 Overall scores.
+- Existing measurements, judge identities and scores are unchanged. The previous Astra detail URL opens an unranked archive entry.
+
 ## 0.1.2 (2026-12-12)
 
 - Added GPT-6.3 Astra and Hy-MT3 1.8B, 7B and 30B-A3B. The leaderboard now covers 44 systems (30 local, 14 cloud), with 43 Overall scores.

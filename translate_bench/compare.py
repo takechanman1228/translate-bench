@@ -24,6 +24,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from translate_bench import aggregate, schema
+from translate_bench.listing import listed_ids
 
 DEFAULT_AGAINST = ("deepl-api", "local-leader", "cloud-leader")
 MIN_CLUSTERS = 20
@@ -145,9 +146,10 @@ def run(root, results, against=None, metric=None, view="overall"):
                      for k in schema.TYPES},
                   rank=None, rank_directions=[], comparisons=[],
                   incomplete_cells=[list(x) for x in table.incomplete])
+    listed = listed_ids(release.published)
     if full:
         keys = aggregate.view_keys(view, full)
-        members = aggregate.covering(release, keys)
+        members = aggregate.covering(release, keys, systems=listed)
         values = {s: aggregate.score(release.tables[s], view, full, metric) for s in members}
         values[sid] = aggregate.score(table, view, full, metric)
         order = sorted(values, key=lambda s: (-values[s], s))
@@ -157,7 +159,8 @@ def run(root, results, against=None, metric=None, view="overall"):
     keys = aggregate.view_keys(view, scored)
     members = aggregate.covering(release, keys)
     values = {s: aggregate.score(release.tables[s], view, scored, metric) for s in members}
-    leaders = {k: min((s for s in members if release.kind(s) == k), key=lambda s: (-values[s], s), default=None)
+    leaders = {k: min((s for s in listed if s in values and release.kind(s) == k),
+                      key=lambda s: (-values[s], s), default=None)
                for k in schema.KINDS}
     targets = []
     for name in against or DEFAULT_AGAINST:
@@ -262,7 +265,8 @@ def judge_section(root, folder, view="overall", against=None):
     first = published["judge"]["system"]  # the summary also lists the second judge's error entries
     error_free = {e["system"]: e.get(scope) for e in published["errors"] if e["judge"] == first}
     kinds = {e["system"]: e["kind"] for e in published["errors"] if e["judge"] == first}
-    leaders = {k: max((s for s in error_free if kinds[s] == k and error_free[s]
+    listed = listed_ids(names)
+    leaders = {k: max((s for s in listed if kinds.get(s) == k and error_free[s]
                        and error_free[s].get("error_free") is not None),
                       key=lambda s: error_free[s]["error_free"], default=None) for k in schema.KINDS}
     wanted = [published["reference"], leaders["local"], leaders["cloud"], *(against or [])]

@@ -22,6 +22,7 @@ import json
 from statistics import mean
 
 from translate_bench import aggregate, schema
+from translate_bench.listing import listed_ids
 from translate_bench.prepare import parse_pairs
 
 JUDGE_METRICS = {"judge_preferred": ("pairwise", "preferred", "net_95"), "judge_net": ("pairwise", "net", "net_95"),
@@ -76,8 +77,9 @@ def published_table(root, metric, kind=None):
     errors = {j: {e["system"]: e["all"] for e in judge["errors"] if e["judge"] == j and "all" in e} for j in judges}
     speed = schema.read_json(root / schema.SPEED)["systems"]
     rows, missing = [], []
-    for system in schema.read_json(root / schema.REGISTRY)["systems"]:
-        sid = system["id"]
+    systems = {s["id"]: s for s in schema.read_json(root / schema.REGISTRY)["systems"]}
+    for sid in listed_ids(systems):
+        system = systems[sid]
         if kind and system["kind"] != kind:
             continue
         f = figures.get(sid) or dict(overall=None, coverage=len(schema.DIRECTIONS), hard_cases=None,
@@ -186,7 +188,10 @@ def judge_table(root, metric, pairs=None, view="overall", kind=None):
     documents = Documents(load_sample(root), schema.read_jsonl(root / "datasets" / "items.jsonl"))
     systems = {s["id"]: s for s in schema.read_json(root / schema.REGISTRY)["systems"]}
     rows, missing = [], []
-    for sid, data in files[stage].items():
+    for sid in listed_ids(systems):
+        if sid not in files[stage]:
+            continue
+        data = files[stage][sid]
         system = systems[sid]
         if kind and system["kind"] != kind:
             continue
@@ -271,7 +276,7 @@ def score_table(root, metric, pairs, view, kind):
     directions = [d for d in schema.DIRECTIONS if schema.language_of(d) in languages]
     keys = aggregate.view_keys(view, directions)
     rows, missing = [], []
-    for sid in release.published:
+    for sid in listed_ids(release.published):
         system = release.systems[sid]
         if kind and system["kind"] != kind:
             continue

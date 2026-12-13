@@ -13,7 +13,9 @@ translate-bench verify
 
 Speed, memory and cloud outputs cannot be recomputed from the published rows.
 
-`leaderboard` prints the table, ranked by the Overall score; `--metric` ranks by another measure, and `--pairs` and `--view` select language pairs and text types for the measures computed from the item rows.
+`verify` includes archived measurements. The [listing rules](../translate_bench/listing.py) determine which systems appear in the chart and current rankings.
+
+`leaderboard` prints the table, ranked by the Overall score. Use `--metric` to rank by another measure. For metrics computed from individual items, `--pairs` selects language pairs and `--view` selects text types.
 
 ```sh
 translate-bench leaderboard                          # Overall score, with COMET-22, error-free and hard cases
@@ -63,7 +65,7 @@ translate-bench score --predictions private/runs/my-model/predictions.jsonl \
 
 ## Compare
 
-`compare` ranks the system among the published ones on the directions it covers, with paired intervals.
+`compare` ranks the system among currently listed systems on the directions it covers, with paired intervals. You can name an archived system with `--against` for a direct comparison. Its score stays outside the ranking.
 
 ```sh
 translate-bench compare --results private/runs/my-model/score    # --against SYSTEM_ID ... for other systems
