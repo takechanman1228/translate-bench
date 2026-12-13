@@ -1,11 +1,11 @@
-"""Draw the Overall ranking and model-size comparison (requires the `figures` extra).
+"""Draw docs/overall.svg, the Overall score of each ranked system (needs the `figures` extra: matplotlib).
 
     python -m pip install -e '.[figures]'
     python -m translate_bench.export.figures
 
-The bar chart labels each ranked system and its coverage below 18 directions. The line chart
-uses measured COMET-22 on each model's supported directions and total parameter counts.
-White backgrounds keep both charts legible on GitHub in light and dark modes.
+One bar per system, highest first, each system as "Name (Developer)" with its coverage below 18 directions. The
+chart only: no title, finding or footnote inside the image. A white background reads the same on GitHub's light
+and dark pages.
 """
 
 import argparse
@@ -13,10 +13,8 @@ import sys
 from pathlib import Path
 
 from translate_bench import overall, schema
-from translate_bench.export.size_series import size_series
 
 OUT = Path("docs") / "overall.svg"
-SIZE_OUT = Path("docs") / "model-size-vs-comet.png"
 LOCAL, CLOUD = "#2a78d6", "#eb6834"  # categorical slots validated for colour-vision deficiency on white
 INK, INK2, MUTED, AXIS = "#0b0b0b", "#52514e", "#6f6d67", "#c3c2b7"
 # Names too long for an axis label, shortened as the leaderboard shortens them.
@@ -94,62 +92,6 @@ def draw(root, plt, path):
                     encoding="utf-8")
 
 
-# Colour and marker identify a family. Line style distinguishes the two groups.
-SPECIALISTS = {
-    "Hy-MT3": ("#7136b8", "h"),
-    "Hy-MT2": ("#1778bf", "o"),
-    "PLaMo 3 Translate": ("#df641b", "s"),
-    "Index-Translate": ("#008d78", "D"),
-    "TranslateGemma": ("#dc9300", "^"),
-}
-GENERALISTS = {"Gemma 4": ("#bd4c91", "v"), "Qwen3.5": ("#487b43", "P")}
-
-
-def draw_sizes(root, plt, path):
-    series, deepl = size_series(root)
-    fig, ax = plt.subplots(figsize=(12, 5.6))
-    fig.subplots_adjust(left=0.087, bottom=0.164, right=0.70, top=0.936)
-    ax.set_xscale("log", base=2)
-    ax.set_xlim(0.77, 43)
-    ax.set_ylim(79.94, 86.55)
-    ticks = [1, 2, 4, 8, 16, 32]
-    ax.set_xticks(ticks, [f"{n}B" for n in ticks])
-    ax.set_yticks(range(80, 87))
-    ax.set_xlabel("Total parameters (log scale)", fontsize=12.5, labelpad=9, color="#202b36")
-    ax.set_ylabel("COMET-22 score (×100)", fontsize=12.5, labelpad=5, color="#202b36")
-    ax.tick_params(which="both", length=0, labelsize=12, pad=6, colors="#485562")
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.set_axisbelow(True)
-    ax.grid(color="#e4e8ec", linewidth=0.9)
-    ax.axhline(deepl, color="#71777d", linestyle=":", linewidth=1.35, zorder=1)
-    ax.annotate("DeepL API", (0.84, deepl), xytext=(0, 5), textcoords="offset points",
-                color="#525b64", fontsize=11, va="bottom", bbox=dict(facecolor="white", edgecolor="none", pad=1))
-
-    for title, styles, line, top in (("Translation-specific", SPECIALISTS, "-", 0.90),
-                                     ("General-purpose", GENERALISTS, "--", 0.415)):
-        handles = []
-        for family, (color, marker) in styles.items():
-            _, x, y = zip(*series[family])
-            highlight = family == "Hy-MT3"
-            stroke = dict(color=color, linestyle=line, linewidth=2.5 if highlight else 2)
-            point = dict(marker=marker, markersize=9.5 if highlight else 7.4,
-                         markeredgecolor="white", markeredgewidth=0.85)
-            # Keep each measurement visible where another family's line crosses it.
-            ax.plot(x, y, **stroke, zorder=3 if highlight else 2)
-            ax.plot(x, y, color=color, linestyle="none", **point, zorder=5 if highlight else 4)
-            handles.append(plt.Line2D([], [], label=family, **stroke, **point))
-        legend = fig.legend(handles=handles, title=title, loc="upper left", bbox_to_anchor=(0.729, top),
-                            borderaxespad=0, borderpad=0, alignment="left", labelspacing=0.82, handlelength=2.1,
-                            handletextpad=0.85, fontsize=12.4, title_fontsize=12.4, labelcolor="#202b36")
-        legend.get_title().set(weight="bold", color="#202b36")
-        for label in legend.get_texts():
-            if label.get_text() == "Hy-MT3":
-                label.set(weight="bold", color=SPECIALISTS["Hy-MT3"][0])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=200, format="png", metadata={"Software": "Translate Bench"})
-    plt.close(fig)
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, help="the translate-bench checkout (default: found from here)")
@@ -165,9 +107,6 @@ def main(argv=None):
     path = args.out or root / OUT
     draw(root, plt, path)
     print(f"wrote {path.relative_to(root) if path.is_relative_to(root) else path}")
-    if args.out is None:
-        draw_sizes(root, plt, root / SIZE_OUT)
-        print(f"wrote {SIZE_OUT}")
     return 0
 
 

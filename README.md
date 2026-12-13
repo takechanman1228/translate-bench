@@ -6,15 +6,7 @@ A benchmark of machine translation for local models and cloud services. It compa
 
 [Read the benchmark write-up on Towards Data Science](https://towardsdatascience.com/i-tested-40-translation-systems-local-llms-kept-up-until-the-hard-cases/).
 
-## How does model size affect translation quality?
-
-![COMET-22 versus total parameters for seven local model families. Hy-MT3 rises from 84.34 at 1.8B to 85.20 at 7B and levels off at 85.15 at 30B-A3B.](docs/model-size-vs-comet.png)
-
-Hy-MT3 scored nearly the same on COMET-22 at 7B and 30B-A3B. At all three sizes, Hy-MT2 had a higher COMET-22 score and Hy-MT3 had a higher error-free rate and [Overall score](#how-quality-is-scored).
-
-Compare the two generations at [1.8B](https://translatebench.com/#compare?sys=hy-mt2-1.8b%2Chy-mt3-1.8b), [7B](https://translatebench.com/#compare?sys=hy-mt2-7b%2Chy-mt3-7b) or [30B-A3B](https://translatebench.com/#compare?sys=hy-mt2-30b-a3b%2Chy-mt3-30b-a3b).
-
-The horizontal axis shows [total parameters](results/systems.json) on a log scale. This can differ from the model label. For example, Gemma 4 E2B has 5.12 billion parameters. Each point shows [COMET-22 × 100](results/summary.json) over 18 translation directions, or 16 for PLaMo 3 Translate. The dotted line marks DeepL API.
+![Overall scores for the 42 ranked systems, local in blue and cloud in orange](docs/overall.svg)
 
 ## What was measured
 
@@ -22,6 +14,8 @@ The horizontal axis shows [total parameters](results/systems.json) on a log scal
 - The **18 translation directions** pair English with Japanese, Simplified Chinese, Spanish, Korean, French, German, Brazilian Portuguese, Arabic and Indonesian in both directions.
 - The **3,960 standard items** include 200 news sentences (NTREX-128) and 20 longer passages (WMT) per direction. A separate set contains **208 hard cases** from the Last Translation Benchmark.
 - Local systems ran on one **Apple M6 with 32 GiB of memory**. Downloadable models used 4-bit weights.
+
+Compare Hy-MT2 and Hy-MT3 at [1.8B](https://translatebench.com/#compare?sys=hy-mt2-1.8b%2Chy-mt3-1.8b), [7B](https://translatebench.com/#compare?sys=hy-mt2-7b%2Chy-mt3-7b) or [30B-A3B](https://translatebench.com/#compare?sys=hy-mt2-30b-a3b%2Chy-mt3-30b-a3b).
 
 ## How quality is scored
 
@@ -33,8 +27,6 @@ The horizontal axis shows [total parameters](results/systems.json) on a log scal
 | **Overall** | Which system is best in general? | The mean of the three scores above, from 0 to 100. |
 
 Speed and peak memory are reported for local models. [Methodology](docs/methodology.md) explains each score, how every system was run, and the limits of the benchmark.
-
-![Overall scores for the 42 ranked systems, local in blue and cloud in orange](docs/overall.svg)
 
 ## Check the numbers
 
