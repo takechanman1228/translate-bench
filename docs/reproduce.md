@@ -22,6 +22,10 @@ translate-bench leaderboard                          # Overall score, with COMET
 translate-bench leaderboard --metric comet22 --pairs en-ja
 ```
 
+## Rebuild the charts
+
+Run `python -m pip install -e '.[figures]'` and then `make figures` from the repository root. This rebuilds the [size comparison](model-size-vs-comet.png) and [Overall ranking](overall.svg) from the published files. The size comparison uses `parameters` from the registry and `comet22.overall_measured` from the summary, multiplied by 100. Each line connects the measured sizes of one family.
+
 ## Prepare
 
 `prepare` downloads the test sets from their publishers, checks them against the published hashes and writes `private/inputs/`.
