@@ -33,7 +33,7 @@ ROWS = {
 }
 
 
-def write_track(root, items=ITEMS, rows=ROWS, incomplete=()):
+def write_track(root, items=ITEMS, rows=ROWS, incomplete=(), *, direction_only_systems=()):
     base = root / ltb.BASE
     schema.write_jsonl(base / "items.jsonl", items)
     for sid, rs in rows.items():
@@ -42,8 +42,11 @@ def write_track(root, items=ITEMS, rows=ROWS, incomplete=()):
                    dataset=dict(items=len(items), our_direction_items=sum(it["ours"] for it in items),
                                 rules=sum(it["rules"] for it in items)),
                    bootstrap=dict(draws=ltb.DRAWS, seed_string=ltb.SEED),
-                   systems=ltb.systems(items, rows, coverage=ltb.coverage(root)), incomplete=list(incomplete),
+                   systems=ltb.systems(items, rows, coverage=ltb.coverage(root),
+                                       direction_only_systems=direction_only_systems), incomplete=list(incomplete),
                    pending=[])
+    if direction_only_systems:
+        summary["direction_only_systems"] = list(direction_only_systems)
     schema.write_json(base / "summary.json", summary)
     return summary
 
@@ -71,6 +74,60 @@ class TrackTest(unittest.TestCase):
         self.assertTrue(0 <= low <= 0.6 <= high <= 1)
         # Fixed seed: the same rows give the same intervals.
         self.assertEqual(ltb.systems(ITEMS, ROWS), summary["systems"])
+
+    def test_direction_only_system_uses_the_same_release_direction_draws(self):
+        sid = "sys-direction-only"
+        measured = [ROWS["sys-b"][i] for i in (4, 1, 0)]
+        summary = write_track(self.root, rows={**ROWS, sid: measured}, direction_only_systems=[sid])
+        systems = summary["systems"]
+        self.assertEqual({s: systems[s] for s in ROWS}, ltb.systems(ITEMS, ROWS))
+        self.assertEqual(systems[sid], dict(
+            all=None, our_directions=systems["sys-b"]["our_directions"], unsupported=0, empty=0, unscored=0,
+            rules_checked=3, rules_skipped=1,
+            by_pair={d: systems["sys-b"]["by_pair"][d] for d in ("eng-jpn", "jpn-eng")}))
+        self.assertEqual(ltb.check(self.root), [])
+        hard = site_data.hard_cases(self.root)
+        self.assertEqual(hard[sid], hard["sys-b"])
+        # A small draw count makes the interval sensitive to the order of draws from the generator.
+        bootstrap = dict(seed="direction-only-test", count=7)
+        full = ltb.systems(ITEMS, {"sys-b": ROWS["sys-b"]}, **bootstrap)
+        limited = ltb.systems(ITEMS, {sid: measured}, direction_only_systems=[sid], **bootstrap)
+        self.assertEqual(limited[sid]["our_directions"], full["sys-b"]["our_directions"])
+
+    def test_direction_only_system_rejects_missing_duplicate_and_extra_item_ids(self):
+        sid = "sys-b"
+        measured = [ROWS[sid][i] for i in (0, 1, 4)]
+        write_track(self.root, rows={**ROWS, sid: measured}, direction_only_systems=[sid])
+        path = self.root / ltb.BASE / "rows" / f"{sid}.jsonl"
+        cases = {
+            "missing": measured[:-1],
+            "duplicate": [*measured[:-1], measured[0]],
+            "outside the release's directions": [*measured, ROWS[sid][2]],
+            "unknown": [*measured[:-1], row(99, [True])],
+            "invalid type": [dict(measured[0], id=[1]), *measured[1:]],
+        }
+        for name, rows in cases.items():
+            with self.subTest(name=name):
+                schema.write_jsonl(path, rows)
+                self.assertTrue(any("rows/sys-b: ids differ" in f for f in ltb.check(self.root)))
+                with self.assertRaisesRegex(ValueError, "sys-b: row IDs differ"):
+                    ltb.systems(ITEMS, {**ROWS, sid: rows}, direction_only_systems=[sid])
+
+    def test_undeclared_system_requires_all_items(self):
+        sid = "sys-b"
+        write_track(self.root)
+        schema.write_jsonl(self.root / ltb.BASE / "rows" / f"{sid}.jsonl", [ROWS[sid][i] for i in (0, 1, 4)])
+        self.assertIn("hard-cases rows/sys-b: ids differ from items.jsonl", ltb.check(self.root))
+
+    def test_invalid_direction_only_system_declaration(self):
+        summary = write_track(self.root, incomplete=[dict(system="incomplete", items=5, decided=4)])
+        summary["pending"] = ["pending"]
+        path = self.root / ltb.BASE / "summary.json"
+        for value in (None, "sys-a", {"sys-a": True}, [1], [["sys-a"]], [""], ["sys-a", "sys-a"],
+                      ["unknown"], ["pending"], ["incomplete"]):
+            with self.subTest(value=value):
+                schema.write_json(path, dict(summary, direction_only_systems=value))
+                self.assertTrue(any("direction_only_systems" in f for f in ltb.check(self.root)))
 
     def test_changed_verdict_is_caught(self):
         write_track(self.root)
@@ -209,6 +266,19 @@ class PublishedTrackTest(unittest.TestCase):
         self.assertIsNotNone(second)
         self.assertEqual(len(second["systems"]), 10)
         self.assertEqual(second["total"]["items"], 2080)
+
+    def test_published_hard_case_scopes(self):
+        summary = schema.read_json(ROOT / ltb.BASE / "summary.json")
+        new = {"gpt-6.3-astra": 104, "hy-mt3-1.8b": 0, "hy-mt3-7b": 3, "hy-mt3-30b-a3b": 7}
+        self.assertEqual(set(summary["direction_only_systems"]), set(new))
+        self.assertEqual(len(summary["systems"]), 44)
+        for sid, entry in summary["systems"].items():
+            self.assertEqual(entry["our_directions"]["items"], 208, sid)
+            if sid in new:
+                self.assertIsNone(entry["all"], sid)
+                self.assertEqual(entry["our_directions"]["passed"], new[sid], sid)
+            else:
+                self.assertEqual(entry["all"]["items"], 911, sid)
 
     def test_items_hold_no_text(self):
         items, rows = ltb.load(ROOT)

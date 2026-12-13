@@ -59,6 +59,8 @@ def system_meta(facts, sid):
     client = s.get("client") or {}
     mode = s.get("request_mode") or {}
     per_request = mode.get("items_per_request")
+    dates = sorted({d for span in (s.get("measured") or {}).values() if span
+                    for d in (span.get("start"), span.get("end")) if d})
     entry = dict(
         id=sid, name=s["name"], developer=s["developer"], kind=s["kind"], family=s["family"],
         size=s.get("size_label"), parameters=s.get("parameters"), moe=s.get("mixture_of_experts"),
@@ -68,6 +70,7 @@ def system_meta(facts, sid):
         concurrent=mode.get("concurrent_requests"), unsupported=s.get("unsupported_languages"),
         support_note=s.get("support_note"), prompt=s.get("prompt_profile"),
         completion=block["completion"],
+        measured=dict(first=dates[0], last=dates[-1]) if dates else None,
         directions={TYPE_KEYS[k]: len(v) for k, v in block["directions"].items()},
     )
     if s["kind"] == "local":

@@ -30,14 +30,14 @@
   }
  },
  "sources": {
-  "results/summary.json": "22d8ed3075e4474f73ee3fe8e081e1077fdf8ab9063c7af736f2733cddd1f746",
-  "results/judges/summary.json": "f136f4b7544bf4629286d7e4b7577af3a6a8fc2a3f6bb3eca60bb74eb376d6f6",
-  "results/hard-cases/summary.json": "2182ea15fc0c723447d5c7110084873831a3251ba664a1fbe83d508b45eddc32"
+  "results/summary.json": "1de32dfdc282f7c73c975adfd4965626c5380844066515da89d3b835d767400c",
+  "results/judges/summary.json": "964a6ec6153ea34f011cf546368ee531cbe7695db8e5b54b680c5f1f7a111d23",
+  "results/hard-cases/summary.json": "4718527d473380eb8a24ab261fd4ebfb9f6ff05aa6f98d7110e6759bc4c94327"
  },
  "counts": {
-  "systems": 40,
-  "overall": 39,
-  "full": 32,
+  "systems": 44,
+  "overall": 43,
+  "full": 36,
   "partial": 7,
   "without_overall": 1
  },
@@ -5132,6 +5132,518 @@
    "reliability_by_judge": [
     71.18,
     66.32
+   ]
+  },
+  "hy-mt3-1.8b": {
+   "overall": 40.0,
+   "standard": 84.3361,
+   "reliability": 35.765,
+   "hard_cases": 0.0,
+   "coverage": 18,
+   "directions": {
+    "standard": 18,
+    "reliability": 18,
+    "hard_cases": 18
+   },
+   "hard_cases_items": 208,
+   "missing_languages": [],
+   "by_language": {
+    "ja": {
+     "overall": 39.1,
+     "standard": 85.9486,
+     "reliability": 31.25,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      37.5,
+      25.0
+     ]
+    },
+    "zh-Hans": {
+     "overall": 39.4,
+     "standard": 83.6936,
+     "reliability": 34.375,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      34.375,
+      34.375
+     ]
+    },
+    "es": {
+     "overall": 40.7,
+     "standard": 84.62,
+     "reliability": 37.5,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      37.5,
+      37.5
+     ]
+    },
+    "ko": {
+     "overall": 42.9,
+     "standard": 86.4708,
+     "reliability": 42.1875,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 19,
+     "reliability_by_judge": [
+      37.5,
+      46.875
+     ]
+    },
+    "fr": {
+     "overall": 38.0,
+     "standard": 82.8246,
+     "reliability": 31.25,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      28.125,
+      34.375
+     ]
+    },
+    "de": {
+     "overall": 37.4,
+     "standard": 83.955,
+     "reliability": 28.125,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 31,
+     "reliability_by_judge": [
+      28.125,
+      28.125
+     ]
+    },
+    "pt-BR": {
+     "overall": null,
+     "standard": 84.6711,
+     "reliability": 59.375,
+     "hard_cases": null,
+     "judge_items": 32,
+     "hard_items": 0,
+     "reliability_by_judge": [
+      59.375,
+      59.375
+     ]
+    },
+    "ar": {
+     "overall": 34.1,
+     "standard": 80.4055,
+     "reliability": 21.875,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 18,
+     "reliability_by_judge": [
+      18.75,
+      25.0
+     ]
+    },
+    "id": {
+     "overall": 40.8,
+     "standard": 86.4358,
+     "reliability": 35.9375,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      34.375,
+      37.5
+     ]
+    }
+   },
+   "reliability_by_judge": [
+    35.07,
+    36.46
+   ]
+  },
+  "hy-mt3-7b": {
+   "overall": 49.0,
+   "standard": 85.1955,
+   "reliability": 60.24,
+   "hard_cases": 1.4423,
+   "coverage": 18,
+   "directions": {
+    "standard": 18,
+    "reliability": 18,
+    "hard_cases": 18
+   },
+   "hard_cases_items": 208,
+   "missing_languages": [],
+   "by_language": {
+    "ja": {
+     "overall": 46.1,
+     "standard": 86.7971,
+     "reliability": 51.5625,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      53.125,
+      50.0
+     ]
+    },
+    "zh-Hans": {
+     "overall": 44.3,
+     "standard": 84.051,
+     "reliability": 43.75,
+     "hard_cases": 5.0,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      50.0,
+      37.5
+     ]
+    },
+    "es": {
+     "overall": 48.7,
+     "standard": 85.1663,
+     "reliability": 60.9375,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      68.75,
+      53.125
+     ]
+    },
+    "ko": {
+     "overall": 49.9,
+     "standard": 87.2175,
+     "reliability": 62.5,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 19,
+     "reliability_by_judge": [
+      62.5,
+      62.5
+     ]
+    },
+    "fr": {
+     "overall": 49.4,
+     "standard": 84.0833,
+     "reliability": 64.0625,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      65.625,
+      62.5
+     ]
+    },
+    "de": {
+     "overall": 52.9,
+     "standard": 85.0841,
+     "reliability": 70.3125,
+     "hard_cases": 3.2258,
+     "judge_items": 32,
+     "hard_items": 31,
+     "reliability_by_judge": [
+      68.75,
+      71.875
+     ]
+    },
+    "pt-BR": {
+     "overall": null,
+     "standard": 85.14,
+     "reliability": 76.5625,
+     "hard_cases": null,
+     "judge_items": 32,
+     "hard_items": 0,
+     "reliability_by_judge": [
+      75.0,
+      78.125
+     ]
+    },
+    "ar": {
+     "overall": 42.9,
+     "standard": 81.8001,
+     "reliability": 46.875,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 18,
+     "reliability_by_judge": [
+      46.875,
+      46.875
+     ]
+    },
+    "id": {
+     "overall": 51.0,
+     "standard": 87.4205,
+     "reliability": 65.625,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      68.75,
+      62.5
+     ]
+    }
+   },
+   "reliability_by_judge": [
+    62.15,
+    58.33
+   ]
+  },
+  "hy-mt3-30b-a3b": {
+   "overall": 52.7,
+   "standard": 85.1549,
+   "reliability": 69.62,
+   "hard_cases": 3.3654,
+   "coverage": 18,
+   "directions": {
+    "standard": 18,
+    "reliability": 18,
+    "hard_cases": 18
+   },
+   "hard_cases_items": 208,
+   "missing_languages": [],
+   "by_language": {
+    "ja": {
+     "overall": 49.2,
+     "standard": 86.7684,
+     "reliability": 60.9375,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      62.5,
+      59.375
+     ]
+    },
+    "zh-Hans": {
+     "overall": 52.5,
+     "standard": 83.9193,
+     "reliability": 60.9375,
+     "hard_cases": 12.5,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      62.5,
+      59.375
+     ]
+    },
+    "es": {
+     "overall": 52.3,
+     "standard": 84.97,
+     "reliability": 71.875,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      78.125,
+      65.625
+     ]
+    },
+    "ko": {
+     "overall": 55.6,
+     "standard": 87.2425,
+     "reliability": 79.6875,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 19,
+     "reliability_by_judge": [
+      81.25,
+      78.125
+     ]
+    },
+    "fr": {
+     "overall": 50.2,
+     "standard": 83.9845,
+     "reliability": 64.0625,
+     "hard_cases": 2.5,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      62.5,
+      65.625
+     ]
+    },
+    "de": {
+     "overall": 55.0,
+     "standard": 85.123,
+     "reliability": 76.5625,
+     "hard_cases": 3.2258,
+     "judge_items": 32,
+     "hard_items": 31,
+     "reliability_by_judge": [
+      78.125,
+      75.0
+     ]
+    },
+    "pt-BR": {
+     "overall": null,
+     "standard": 85.0362,
+     "reliability": 75.0,
+     "hard_cases": null,
+     "judge_items": 32,
+     "hard_items": 0,
+     "reliability_by_judge": [
+      71.875,
+      78.125
+     ]
+    },
+    "ar": {
+     "overall": 48.7,
+     "standard": 82.0151,
+     "reliability": 64.0625,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 18,
+     "reliability_by_judge": [
+      65.625,
+      62.5
+     ]
+    },
+    "id": {
+     "overall": 53.6,
+     "standard": 87.3348,
+     "reliability": 73.4375,
+     "hard_cases": 0.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      71.875,
+      75.0
+     ]
+    }
+   },
+   "reliability_by_judge": [
+    70.49,
+    68.75
+   ]
+  },
+  "gpt-6.3-astra": {
+   "overall": 76.7,
+   "standard": 86.0514,
+   "reliability": 93.925,
+   "hard_cases": 50.0,
+   "coverage": 18,
+   "directions": {
+    "standard": 18,
+    "reliability": 18,
+    "hard_cases": 18
+   },
+   "hard_cases_items": 208,
+   "missing_languages": [],
+   "by_language": {
+    "ja": {
+     "overall": 86.6,
+     "standard": 87.5898,
+     "reliability": 92.1875,
+     "hard_cases": 80.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      93.75,
+      90.625
+     ]
+    },
+    "zh-Hans": {
+     "overall": 70.1,
+     "standard": 84.6471,
+     "reliability": 90.625,
+     "hard_cases": 35.0,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      81.25,
+      100.0
+     ]
+    },
+    "es": {
+     "overall": 65.8,
+     "standard": 85.6125,
+     "reliability": 96.875,
+     "hard_cases": 15.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      96.875,
+      96.875
+     ]
+    },
+    "ko": {
+     "overall": 87.2,
+     "standard": 87.9001,
+     "reliability": 100.0,
+     "hard_cases": 73.6842,
+     "judge_items": 32,
+     "hard_items": 19,
+     "reliability_by_judge": [
+      100.0,
+      100.0
+     ]
+    },
+    "fr": {
+     "overall": 77.0,
+     "standard": 84.85,
+     "reliability": 93.75,
+     "hard_cases": 52.5,
+     "judge_items": 32,
+     "hard_items": 40,
+     "reliability_by_judge": [
+      93.75,
+      93.75
+     ]
+    },
+    "de": {
+     "overall": 81.4,
+     "standard": 85.845,
+     "reliability": 93.75,
+     "hard_cases": 64.5161,
+     "judge_items": 32,
+     "hard_items": 31,
+     "reliability_by_judge": [
+      93.75,
+      93.75
+     ]
+    },
+    "pt-BR": {
+     "overall": null,
+     "standard": 85.8514,
+     "reliability": 90.625,
+     "hard_cases": null,
+     "judge_items": 32,
+     "hard_items": 0,
+     "reliability_by_judge": [
+      87.5,
+      93.75
+     ]
+    },
+    "ar": {
+     "overall": 59.6,
+     "standard": 84.1465,
+     "reliability": 89.0625,
+     "hard_cases": 5.5556,
+     "judge_items": 32,
+     "hard_items": 18,
+     "reliability_by_judge": [
+      90.625,
+      87.5
+     ]
+    },
+    "id": {
+     "overall": 87.2,
+     "standard": 88.0199,
+     "reliability": 98.4375,
+     "hard_cases": 75.0,
+     "judge_items": 32,
+     "hard_items": 20,
+     "reliability_by_judge": [
+      100.0,
+      96.875
+     ]
+    }
+   },
+   "reliability_by_judge": [
+    93.06,
+    94.79
    ]
   }
  }

@@ -28,8 +28,8 @@ SUBSETS = {"set-8": 8, "set-12": 12}
 CELL_SIZE = {"sentence": 200, "passage": 20}
 STATUSES = ("ok", "failed")
 KINDS = ("local", "cloud")
-# The run an item row comes from: the pilot (November 20), the release run (November 21-23), or the completion
-# run (Gemini 3.8 Flash on the pilot's frozen batches, November 29).
+# The run an item row comes from. Release includes later additions evaluated on the same items.
+# See each registry entry's measured dates. Completion is Gemini 3.8 Flash on the pilot batches.
 PROVENANCE = ("pilot", "release", "completion")
 EXECUTION = ("serial", "throughput", "batched")
 SHA256 = re.compile(r"[0-9a-f]{64}")

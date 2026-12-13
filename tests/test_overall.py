@@ -147,13 +147,14 @@ class PublishedOverallTest(unittest.TestCase):
         self.assertEqual(self.data["pillars"]["reliability"]["judges"], ["claude-fable-5-2", "gpt-6.2-astra"])
 
     def test_counts_and_leaders(self):
-        self.assertEqual(self.data["counts"], dict(systems=40, overall=39, full=32, partial=7, without_overall=1))
+        self.assertEqual(self.data["counts"], dict(systems=44, overall=43, full=36, partial=7, without_overall=1))
         order = overall.ranked(self.data)
         expected = [("claude-fable-5-2", 80.4), ("gemini-4-neon", 78.8), ("gpt-6.2-astra", 77.5),
-                    ("gemini-4-argon", 75.4), ("gpt-6.2-sol", 75.2), ("gemini-4-hydrogen", 73.6),
+                    ("gpt-6.3-astra", 76.7), ("gemini-4-argon", 75.4), ("gpt-6.2-sol", 75.2),
+                    ("gemini-4-hydrogen", 73.6),
                     ("claude-sonnet-5-5", 72.5), ("claude-opus-5-5", 72.2), ("gemini-3.8-flash", 69.1),
                     ("gpt-6.1-terra", 67.8), ("gpt-6-luna", 58.3), ("gemma-4-31b-it", 55.2)]
-        self.assertEqual([(s, self.data["systems"][s]["overall"]) for s in order[:12]], expected)
+        self.assertEqual([(s, self.data["systems"][s]["overall"]) for s in order[:len(expected)]], expected)
         fable = self.data["systems"]["claude-fable-5-2"]
         self.assertEqual((round(fable["standard"], 1), round(fable["reliability"], 1), round(fable["hard_cases"], 1)),
                          (86.1, 93.6, 61.5))
@@ -221,13 +222,13 @@ class PublishedOverallTest(unittest.TestCase):
         result = leaderboard.table(ROOT)
         self.assertEqual(result["metric"], "overall")
         self.assertEqual([r["system"] for r in result["rows"][:2]], ["claude-fable-5-2", "gemini-4-neon"])
-        self.assertEqual((len(result["rows"]), len(result["not_covered"])), (39, 1))
+        self.assertEqual((len(result["rows"]), len(result["not_covered"])), (43, 1))
         text = leaderboard.format_published_table(result)
         self.assertIn("| 1 | Claude Fable 5.2 | cloud | 80.4 | 0.8605 | 93.6% | 61.5% [54.8, 67.8] |", text)
-        self.assertIn("| 16 | PLaMo 3 Translate 31B (16/18) | local | 51.6 |", text)
+        self.assertIn("| 18 | PLaMo 3 Translate 31B (16/18) | local | 51.6 |", text)
         self.assertIn("Qwen-MT-Lumen (COMET-22 5/18, judge 5/18)", text)
         hard = leaderboard.table(ROOT, "hard_cases")
-        self.assertEqual(len(hard["rows"]), 40)
+        self.assertEqual(len(hard["rows"]), 44)
         self.assertEqual(hard["rows"][0]["system"], "claude-fable-5-2")
         self.assertEqual(next(r for r in hard["rows"] if r["system"] == "gemini-3.8-flash")["overall"], 69.1)
 

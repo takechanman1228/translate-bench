@@ -399,11 +399,13 @@ def main(root, quiet=False):
               "from the item rows with no difference: summary.json (scores, coverage, paired intervals, size steps, "
               f"MetricX-24 aggregates){judged}. Recomputed from the item ids: the speed subsets.")
         if ltb.exists(root):
-            count = len(schema.read_json(root / ltb.BASE / "summary.json")["systems"])
+            hard = schema.read_json(root / ltb.BASE / "summary.json")
+            count = len(hard["systems"])
+            full = count - len(hard.get("direction_only_systems", []))
             second = " and the second verifier's counts checked against them" if ltb.second_verifier(root) else ""
             print(f"verify: hard cases ({ltb.BASE.as_posix()}/): pass rates and bootstrap intervals of {count} "
-                  "systems, on all items, on those in the release's directions and, below 18 directions, on those in "
-                  f"the covered directions, recomputed from the rows with no difference{second}.")
+                  f"systems on the release directions, including covered subsets where applicable, and of {full} "
+                  f"systems on the full dataset, recomputed from the rows with no difference{second}.")
         published = texts.counts(root)
         if "standard" in published:
             c = published["standard"]

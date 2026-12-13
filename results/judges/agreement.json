@@ -8,13 +8,13 @@
  "stage": "errors",
  "description": "The unit is a system's annotated item: both judges' counts for the same output (each distinct output is annotated once per judge and shared by the systems that produced it). error_free is each judge's weighted share of the system's items with no error counted, as in the summary ('all': directions with both text types, 50:50, directions equal); difference is the second judge's minus the first's, with a paired document-bootstrap 95% interval. agreement is the share of items on which the two judges agree whether the item is error-free, kappa is Cohen's kappa on that, and critical_major_agreement the share on which they agree whether it has a critical or major error. vendors gives the mean over a group's systems of each judge's error-free share (cloud systems by developer; local systems as one group). own_vendor asks whether a judge favours its own vendor's systems: the mean of its error-free share minus the other judge's on those systems, the same on all other systems, and the excess of the first over the second.",
  "overall": {
-  "n": 11019,
-  "agreement": 0.8946,
-  "kappa": 0.7833,
-  "critical_major_agreement": 0.9053,
+  "n": 12171,
+  "agreement": 0.8938,
+  "kappa": 0.7807,
+  "critical_major_agreement": 0.9061,
   "error_free": {
-   "claude-fable-5-2": 0.602,
-   "gpt-6.2-astra": 0.5674
+   "claude-fable-5-2": 0.6067,
+   "gpt-6.2-astra": 0.5748
   }
  },
  "systems": {
@@ -375,6 +375,23 @@
    "kappa": 0.3532,
    "critical_major_agreement": 0.9896
   },
+  "gpt-6.3-astra": {
+   "kind": "cloud",
+   "developer": "OpenAI",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.9306,
+    "gpt-6.2-astra": 0.9479
+   },
+   "difference": 0.0174,
+   "difference_95": [
+    -0.0128,
+    0.049
+   ],
+   "agreement": 0.9271,
+   "kappa": 0.362,
+   "critical_major_agreement": 0.9896
+  },
   "hy-mt2-1.8b": {
    "kind": "local",
    "developer": "Tencent",
@@ -425,6 +442,57 @@
    "agreement": 0.8854,
    "kappa": 0.7708,
    "critical_major_agreement": 0.8438
+  },
+  "hy-mt3-1.8b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.3507,
+    "gpt-6.2-astra": 0.3646
+   },
+   "difference": 0.0139,
+   "difference_95": [
+    -0.0206,
+    0.0462
+   ],
+   "agreement": 0.9097,
+   "kappa": 0.8036,
+   "critical_major_agreement": 0.8785
+  },
+  "hy-mt3-30b-a3b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.7049,
+    "gpt-6.2-astra": 0.6875
+   },
+   "difference": -0.0174,
+   "difference_95": [
+    -0.0647,
+    0.0263
+   ],
+   "agreement": 0.8438,
+   "kappa": 0.6308,
+   "critical_major_agreement": 0.8958
+  },
+  "hy-mt3-7b": {
+   "kind": "local",
+   "developer": "Tencent",
+   "n": 288,
+   "error_free": {
+    "claude-fable-5-2": 0.6215,
+    "gpt-6.2-astra": 0.5833
+   },
+   "difference": -0.0382,
+   "difference_95": [
+    -0.0862,
+    0.0119
+   ],
+   "agreement": 0.8646,
+   "kappa": 0.7177,
+   "critical_major_agreement": 0.8924
   },
   "index-translate-2b": {
    "kind": "local",
@@ -741,13 +809,14 @@
     "gpt-6-luna",
     "gpt-6.1-terra",
     "gpt-6.2-astra",
-    "gpt-6.2-sol"
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
    ],
    "error_free": {
-    "claude-fable-5-2": 0.9132,
-    "gpt-6.2-astra": 0.8941
+    "claude-fable-5-2": 0.9167,
+    "gpt-6.2-astra": 0.9049
    },
-   "difference": -0.0191
+   "difference": -0.0118
   },
   "local": {
    "systems": [
@@ -762,6 +831,9 @@
     "hy-mt2-1.8b",
     "hy-mt2-30b-a3b",
     "hy-mt2-7b",
+    "hy-mt3-1.8b",
+    "hy-mt3-30b-a3b",
+    "hy-mt3-7b",
     "index-translate-2b",
     "index-translate-35b-a3b-preview",
     "index-translate-9b",
@@ -780,10 +852,10 @@
     "translategemma-4b"
    ],
    "error_free": {
-    "claude-fable-5-2": 0.4602,
-    "gpt-6.2-astra": 0.4277
+    "claude-fable-5-2": 0.4701,
+    "gpt-6.2-astra": 0.4395
    },
-   "difference": -0.0325
+   "difference": -0.0306
   }
  },
  "own_vendor": {
@@ -796,8 +868,8 @@
     "claude-sonnet-5-5"
    ],
    "own_minus_other_judge": 0.0556,
-   "others_minus_other_judge": 0.0328,
-   "excess": 0.0228
+   "others_minus_other_judge": 0.0301,
+   "excess": 0.0255
   },
   "gpt-6.2-astra": {
    "vendor": "OpenAI",
@@ -805,11 +877,12 @@
     "gpt-6-luna",
     "gpt-6.1-terra",
     "gpt-6.2-astra",
-    "gpt-6.2-sol"
+    "gpt-6.2-sol",
+    "gpt-6.3-astra"
    ],
-   "own_minus_other_judge": -0.019,
-   "others_minus_other_judge": -0.0368,
-   "excess": 0.0178
+   "own_minus_other_judge": -0.0118,
+   "others_minus_other_judge": -0.0351,
+   "excess": 0.0233
   }
  }
 }

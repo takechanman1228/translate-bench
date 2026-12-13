@@ -262,7 +262,7 @@
    "critical": 0,
    "major": 0,
    "minor": 1,
-   "shared": 32
+   "shared": 36
   },
   {
    "id": "ntrex/141/ja-en",
@@ -1952,7 +1952,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 26
+   "shared": 27
   },
   {
    "id": "ntrex/577/fr-en",
@@ -2368,7 +2368,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 39
+   "shared": 43
   },
   {
    "id": "ntrex/496/de-en",
@@ -2394,7 +2394,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 6
+   "shared": 7
   },
   {
    "id": "wmt24pp/test-en-speech_O0ORxKse1s8_088/de-en",
@@ -2563,7 +2563,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 2
+   "shared": 3
   },
   {
    "id": "ntrex/118/en-pt-BR",
@@ -2719,7 +2719,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 14
+   "shared": 16
   },
   {
    "id": "ntrex/447/pt-BR-en",
@@ -2758,7 +2758,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 5
+   "shared": 6
   },
   {
    "id": "ntrex/296/pt-BR-en",
@@ -2797,7 +2797,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 12
+   "shared": 13
   },
   {
    "id": "ntrex/1832/pt-BR-en",
@@ -3603,7 +3603,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 8
+   "shared": 9
   },
   {
    "id": "ntrex/461/id-en",
@@ -3629,7 +3629,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 4
+   "shared": 5
   },
   {
    "id": "ntrex/1604/id-en",

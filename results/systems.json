@@ -5704,6 +5704,582 @@
      "end": "2026-11-23"
     }
    }
+  },
+  {
+   "id": "hy-mt3-1.8b",
+   "name": "Hy-MT3 1.8B",
+   "developer": "Tencent",
+   "kind": "local",
+   "family": "Hy-MT3",
+   "size_label": "1.8B",
+   "parameters": 1791080448,
+   "mixture_of_experts": false,
+   "weights": {
+    "format": "GGUF",
+    "base_model": "tencent/Hy-MT3-1.8B",
+    "base_revision": null,
+    "repository": "tencent/Hy-MT3-1.8B-GGUF",
+    "revision": "02969629feae5b30a9c084179517a5de188f8862",
+    "file": "Hy-MT3-1.8B-Q4_K_M.gguf",
+    "sha256": "bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942",
+    "size_bytes": 1348432160,
+    "quantization": "Q4_K_M",
+    "license": "Apache-2.0"
+   },
+   "runtime": {
+    "name": "llama.cpp",
+    "backend": "Metal",
+    "version": "0.9.0-dev build 1",
+    "commit": "494d0f4",
+    "binary_sha256": "4bf89ca1069bc758b8bb256ff7b4de99d708f74194a0746d074830dc418eea27",
+    "context_tokens_per_request": 4096,
+    "max_output_tokens": 512,
+    "endpoint": "llama-server",
+    "request_timeout_s": 120
+   },
+   "prompt_profile": "hy-mt",
+   "generation": {
+    "temperature": 0.7,
+    "top_p": 0.6,
+    "top_k": 20,
+    "repeat_penalty": 1.05,
+    "min_p": 0,
+    "seed": 42,
+    "max_tokens": 512,
+    "cache_prompt": false
+   },
+   "reasoning": null,
+   "request_mode": {
+    "items_per_request": 1,
+    "concurrent_requests": 4,
+    "note": null
+   },
+   "client": null,
+   "directions_attempted": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "directions_complete": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "passage_sets_attempted": [
+    "set-12",
+    "set-8"
+   ],
+   "unsupported_languages": [],
+   "measured": {
+    "pilot": null,
+    "release": {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "added_after_first_publication": true
+    }
+   }
+  },
+  {
+   "id": "hy-mt3-7b",
+   "name": "Hy-MT3 7B",
+   "developer": "Tencent",
+   "kind": "local",
+   "family": "Hy-MT3",
+   "size_label": "7B",
+   "parameters": 7504568320,
+   "mixture_of_experts": false,
+   "weights": {
+    "format": "GGUF",
+    "base_model": "tencent/Hy-MT3-7B",
+    "base_revision": null,
+    "repository": "tencent/Hy-MT3-7B-GGUF",
+    "revision": "4447cb3fa166b0a9b7219fe942a7fa979ac46423",
+    "file": "Hy-MT3-7B-Q4_K_M.gguf",
+    "sha256": "e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9",
+    "size_bytes": 5145531232,
+    "quantization": "Q4_K_M",
+    "license": "Apache-2.0"
+   },
+   "runtime": {
+    "name": "llama.cpp",
+    "backend": "Metal",
+    "version": "0.9.0-dev build 1",
+    "commit": "494d0f4",
+    "binary_sha256": "4bf89ca1069bc758b8bb256ff7b4de99d708f74194a0746d074830dc418eea27",
+    "context_tokens_per_request": 4096,
+    "max_output_tokens": 512,
+    "endpoint": "llama-server",
+    "request_timeout_s": 120
+   },
+   "prompt_profile": "hy-mt",
+   "generation": {
+    "temperature": 0.7,
+    "top_p": 0.6,
+    "top_k": 20,
+    "repeat_penalty": 1.05,
+    "min_p": 0,
+    "seed": 42,
+    "max_tokens": 512,
+    "cache_prompt": false
+   },
+   "reasoning": null,
+   "request_mode": {
+    "items_per_request": 1,
+    "concurrent_requests": 4,
+    "note": null
+   },
+   "client": null,
+   "directions_attempted": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "directions_complete": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "passage_sets_attempted": [
+    "set-12",
+    "set-8"
+   ],
+   "unsupported_languages": [],
+   "measured": {
+    "pilot": null,
+    "release": {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "added_after_first_publication": true
+    }
+   }
+  },
+  {
+   "id": "hy-mt3-30b-a3b",
+   "name": "Hy-MT3 30B-A3B",
+   "developer": "Tencent",
+   "kind": "local",
+   "family": "Hy-MT3",
+   "size_label": "30B-A3B",
+   "parameters": 30064725888,
+   "mixture_of_experts": true,
+   "weights": {
+    "format": "GGUF",
+    "base_model": "tencent/Hy-MT3-30B-A3B",
+    "base_revision": null,
+    "repository": "tencent/Hy-MT3-30B-A3B-GGUF",
+    "revision": "f42e8581c94e4d1b2259d6171fa199a7fae56edd",
+    "file": "Hy-MT3-30B-A3B-Q4_K_M.gguf",
+    "sha256": "6e301af0e6d374ff16953dd61665c53e2993ef0b439e2d5ee28f1b6f6570bfea",
+    "size_bytes": 19502694048,
+    "quantization": "Q4_K_M",
+    "license": "Apache-2.0"
+   },
+   "runtime": {
+    "name": "llama.cpp",
+    "backend": "Metal",
+    "version": "0.9.0-dev build 1",
+    "commit": "494d0f4",
+    "binary_sha256": "4bf89ca1069bc758b8bb256ff7b4de99d708f74194a0746d074830dc418eea27",
+    "context_tokens_per_request": 4096,
+    "max_output_tokens": 512,
+    "endpoint": "llama-server",
+    "request_timeout_s": 60
+   },
+   "prompt_profile": "hy-mt",
+   "generation": {
+    "temperature": 0.7,
+    "top_p": 1.0,
+    "top_k": -1,
+    "repeat_penalty": 1.0,
+    "min_p": 0,
+    "seed": 42,
+    "max_tokens": 512,
+    "cache_prompt": false
+   },
+   "reasoning": null,
+   "request_mode": {
+    "items_per_request": 1,
+    "concurrent_requests": 1,
+    "note": null
+   },
+   "client": null,
+   "directions_attempted": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "directions_complete": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "passage_sets_attempted": [
+    "set-12",
+    "set-8"
+   ],
+   "unsupported_languages": [],
+   "measured": {
+    "pilot": null,
+    "release": {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "added_after_first_publication": true
+    }
+   }
+  },
+  {
+   "id": "gpt-6.3-astra",
+   "name": "GPT-6.3 Astra",
+   "developer": "OpenAI",
+   "kind": "cloud",
+   "family": "OpenAI",
+   "size_label": null,
+   "parameters": null,
+   "mixture_of_experts": null,
+   "weights": null,
+   "runtime": null,
+   "prompt_profile": "cloud-batch-json",
+   "generation": {
+    "client_model_id": "gpt-6.3-astra",
+    "note": "service-side decoding settings are not exposed"
+   },
+   "reasoning": "medium",
+   "request_mode": {
+    "items_per_request": {
+     "sentence": 25,
+     "passage": 5
+    },
+    "concurrent_requests": 1,
+    "note": "One frozen batch at a time, up to 25 sentences or 5 passages per request. The initial 120-second pause was phased out after 21 batches."
+   },
+   "client": {
+    "name": "Codex CLI",
+    "via": "subscription client",
+    "invocation": "codex --ask-for-approval never exec --ignore-user-config --ignore-rules --ephemeral --skip-git-repo-check --sandbox read-only --color never -c 'model_reasoning_effort=\"medium\"' --model \"$MODEL\" --json -",
+    "pilot": null,
+    "release": {
+     "version": "0.177.3"
+    }
+   },
+   "directions_attempted": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "directions_complete": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "passage_sets_attempted": [
+    "set-12",
+    "set-8"
+   ],
+   "unsupported_languages": [],
+   "measured": {
+    "pilot": null,
+    "release": {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "added_after_first_publication": true
+    }
+   }
   }
  ]
 }

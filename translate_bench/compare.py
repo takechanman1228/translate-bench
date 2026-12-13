@@ -1,4 +1,4 @@
-"""`translate-bench compare`: place a scored system among the release's 40.
+"""`translate-bench compare`: place a scored system among the published systems.
 
 The score uses the release's aggregation (sentence and passage cells 50:50 per direction,
 directions weighted equally) over the directions the submission covers.

@@ -3,6 +3,8 @@
 results/hard-cases/ holds `items.jsonl` (one row per item: id, direction, languages, SHA-256 of the
 source text, number of rules, whether the item is in the release's directions), `rows/SYSTEM.jsonl`
 (one row per item: pass, per-rule verdicts, status, SHA-256 of the translation) and `summary.json`.
+The summary may list complete systems that measured only the release's directions in
+`direction_only_systems`. Those systems have rows for every item in those directions and `all: null`.
 The source texts, rules and translations are in `texts.jsonl` and `translations/` (translate_bench.texts).
 `second-verifier.json`, when present, gives for some systems the
 items in the release's directions that a second verifier passed and the items on which it agrees with the
@@ -116,7 +118,7 @@ def system_block(items, rows, index_all, index_ours, covered=None, seed=SEED, co
     statuses = [by_id[it["id"]]["status"] for it in items]
     checked = [v for r in rows for v in r["verdicts"] if v != "skipped"]
     block = dict(
-        all=rate_block(passes, index_all), our_directions=rate_block(ours, index_ours),
+        all=None if index_all is None else rate_block(passes, index_all), our_directions=rate_block(ours, index_ours),
         unsupported=statuses.count("unsupported"), empty=statuses.count("empty"),
         unscored=statuses.count("unscored"), rules_checked=len(checked),
         rules_skipped=sum(v == "skipped" for r in rows for v in r["verdicts"]),
@@ -132,14 +134,45 @@ def system_block(items, rows, index_all, index_ours, covered=None, seed=SEED, co
     return block
 
 
-def systems(items, rows, seed=SEED, count=DRAWS, coverage=None):
-    """{system: block} recomputed from the rows of the complete systems; `coverage` as `coverage(root)` gives it."""
+def _direction_only_ids(ids, complete):
+    if not isinstance(ids, (list, tuple, set, frozenset)) or any(
+            not isinstance(sid, str) or not schema.SYSTEM_ID.fullmatch(sid) for sid in ids):
+        raise ValueError("expected a list of system IDs")
+    result = set(ids)
+    if len(result) != len(ids):
+        raise ValueError("duplicate system IDs")
+    if unknown := result - complete:
+        raise ValueError(f"IDs without complete systems: {sorted(unknown)}")
+    return result
+
+
+def _direction_only_rows_match(rows, expected):
+    ids = [r.get("id") for r in rows]
+    return len(ids) == len(expected) and all(type(i) in (int, str) for i in ids) and set(ids) == expected
+
+
+def systems(items, rows, seed=SEED, count=DRAWS, coverage=None, *, direction_only_systems=()):
+    """Recompute each complete system's block, using `coverage(root)` for direction coverage.
+
+    Systems in `direction_only_systems` have exactly the items in the release's directions.
+    """
+    direction_only = _direction_only_ids(direction_only_systems, rows.keys())
+    ours = [it for it in items if it["ours"]]
+    ours_ids = {it["id"] for it in ours}
     rng = generator(seed)
+    # Generate the full-set draws first to keep the release-direction draws identical for every system.
     index_all = draws(len(items), rng, count)
-    index_ours = draws(sum(it["ours"] for it in items), rng, count)
+    index_ours = draws(len(ours), rng, count)
     coverage = coverage or {}
-    return aggregate.rounded({sid: system_block(items, rs, index_all, index_ours, coverage.get(sid), seed, count)
-                              for sid, rs in sorted(rows.items())})
+    blocks = {}
+    for sid, rs in sorted(rows.items()):
+        if sid in direction_only:
+            if not _direction_only_rows_match(rs, ours_ids):
+                raise ValueError(f"{sid}: row IDs differ from the items in the release's directions")
+            blocks[sid] = system_block(ours, rs, None, index_ours, coverage.get(sid), seed, count)
+        else:
+            blocks[sid] = system_block(items, rs, index_all, index_ours, coverage.get(sid), seed, count)
+    return aggregate.rounded(blocks)
 
 
 def row_problems(items, rows, summary):
@@ -162,16 +195,30 @@ def row_problems(items, rows, summary):
     held_back = {e["system"] for e in summary.get("incomplete", [])} | set(summary.get("pending", []))
     if held_back & set(rows):
         problems.append(f"hard-cases: incomplete or pending systems have row files: {sorted(held_back & set(rows))}")
+    declared = summary.get("direction_only_systems", [])
+    try:
+        if not isinstance(declared, list):
+            raise ValueError("expected a list of system IDs")
+        direction_only = _direction_only_ids(declared, (listed & rows.keys()) - held_back)
+    except ValueError as exc:
+        return problems + [f"hard-cases summary.json direction_only_systems: {exc}"]
+    item_ids = [it["id"] for it in items]
+    ours_ids = {it["id"] for it in items if it["ours"]}
     for sid, rs in rows.items():
         label = f"hard-cases rows/{sid}"
-        if [r.get("id") for r in rs] != [it["id"] for it in items]:
+        if sid in direction_only:
+            if not _direction_only_rows_match(rs, ours_ids):
+                problems.append(f"{label}: ids differ from the items in the release's directions")
+                continue
+        elif [r.get("id") for r in rs] != item_ids:
             problems.append(f"{label}: ids differ from items.jsonl")
             continue
         for r in rs:
-            v = r["verdicts"]
             if set(r) != set(ROW_FIELDS):
                 problems.append(f"{label} {r['id']}: fields differ from {ROW_FIELDS}")
-            elif r["status"] not in STATUSES or r["status"] == "unscored":
+                break
+            v = r["verdicts"]
+            if r["status"] not in STATUSES or r["status"] == "unscored":
                 problems.append(f"{label} {r['id']}: status {r['status']!r} in a complete system")
             elif not isinstance(v, list) or len(v) != rules[r["id"]] or any(
                     x not in VERDICTS or isinstance(x, int) and not isinstance(x, bool) for x in v):
@@ -247,7 +294,8 @@ def check(root):
     if problems:
         return problems
     boot = summary["bootstrap"]
-    again = systems(items, rows, boot["seed_string"], boot["draws"], coverage(root))
+    again = systems(items, rows, boot["seed_string"], boot["draws"], coverage(root),
+                    direction_only_systems=summary.get("direction_only_systems", ()))
     found = differences(summary["systems"], again, "hard-cases summary.systems", tolerance=TOLERANCE)
     counts = dict(items=len(items), our_direction_items=sum(it["ours"] for it in items),
                   rules=sum(it["rules"] for it in items))

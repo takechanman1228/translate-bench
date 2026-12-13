@@ -20636,6 +20636,2158 @@
     "comet22_sentence": 0.880192,
     "comet22_passage": 0.834951
    }
+  },
+  "hy-mt3-1.8b": {
+   "kind": "local",
+   "completion": {
+    "attempted": 3960,
+    "ok": 3960,
+    "scored": 3960,
+    "rate": 1.0
+   },
+   "directions": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "comet22": {
+    "overall": 0.843361,
+    "sentence": 0.865559,
+    "passage": 0.821163,
+    "overall_measured": 0.843361
+   },
+   "chrf": {
+    "overall": 52.387407,
+    "sentence": 51.90057,
+    "passage": 52.874244,
+    "overall_measured": 52.387407
+   },
+   "overall_measured_directions": 18,
+   "n": {
+    "sentence": 3600,
+    "passage": 360
+   },
+   "cells": {
+    "en-ja": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.896797,
+      "chrf": 26.935556
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.885201,
+      "chrf": 30.692136
+     }
+    },
+    "ja-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.850327,
+      "chrf": 49.497354
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.805619,
+      "chrf": 50.612143
+     }
+    },
+    "en-zh-Hans": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.864466,
+      "chrf": 24.51115
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.846896,
+      "chrf": 30.080558
+     }
+    },
+    "zh-Hans-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.845542,
+      "chrf": 49.214005
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.790839,
+      "chrf": 51.450653
+     }
+    },
+    "en-es": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.869338,
+      "chrf": 62.177737
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.819748,
+      "chrf": 67.870436
+     }
+    },
+    "es-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.879986,
+      "chrf": 66.266599
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.815729,
+      "chrf": 68.990866
+     }
+    },
+    "en-ko": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.887113,
+      "chrf": 28.726828
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.878064,
+      "chrf": 36.782575
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.873332,
+      "chrf": 38.16784
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.881219,
+      "chrf": 35.221408
+     }
+    },
+    "ko-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.86162,
+      "chrf": 52.114199
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.832034,
+      "chrf": 53.452502
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.816704,
+      "chrf": 52.755432
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.842254,
+      "chrf": 54.205829
+     }
+    },
+    "en-fr": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.842479,
+      "chrf": 57.072406
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.791964,
+      "chrf": 61.24531
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.79079,
+      "chrf": 61.190385
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.792748,
+      "chrf": 61.301589
+     }
+    },
+    "fr-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.865202,
+      "chrf": 57.43653
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.813337,
+      "chrf": 59.236978
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.800601,
+      "chrf": 58.333056
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.821828,
+      "chrf": 60.218259
+     }
+    },
+    "en-de": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.855533,
+      "chrf": 56.315391
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.808874,
+      "chrf": 61.49338
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.804438,
+      "chrf": 58.344071
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.811832,
+      "chrf": 65.082518
+     }
+    },
+    "de-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.867567,
+      "chrf": 58.452493
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.826226,
+      "chrf": 61.347013
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.818353,
+      "chrf": 58.796527
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.831475,
+      "chrf": 64.111536
+     }
+    },
+    "en-pt-BR": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.866347,
+      "chrf": 60.794427
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.827912,
+      "chrf": 63.714232
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.82319,
+      "chrf": 62.405506
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.83106,
+      "chrf": 65.217382
+     }
+    },
+    "pt-BR-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.871137,
+      "chrf": 60.336705
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.821449,
+      "chrf": 62.271491
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.800921,
+      "chrf": 58.830656
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.835134,
+      "chrf": 66.035026
+     }
+    },
+    "en-ar": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.848758,
+      "chrf": 48.094395
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.756293,
+      "chrf": 32.444843
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.742537,
+      "chrf": 31.750064
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.765464,
+      "chrf": 33.274647
+     }
+    },
+    "ar-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.83817,
+      "chrf": 55.433469
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.773,
+      "chrf": 46.921825
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.782998,
+      "chrf": 47.653812
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.766334,
+      "chrf": 46.107965
+     }
+    },
+    "en-id": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.896156,
+      "chrf": 60.320802
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.864793,
+      "chrf": 59.152224
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.851658,
+      "chrf": 59.442592
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.87355,
+      "chrf": 58.782592
+     }
+    },
+    "id-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.87353,
+      "chrf": 60.510209
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.822954,
+      "chrf": 53.977222
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.80968,
+      "chrf": 54.107967
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.831804,
+      "chrf": 53.823929
+     }
+    }
+   },
+   "pairs": {
+    "ja": {
+     "overall": 0.859486,
+     "sentence": 0.873562,
+     "passage": 0.84541
+    },
+    "zh-Hans": {
+     "overall": 0.836936,
+     "sentence": 0.855004,
+     "passage": 0.818868
+    },
+    "es": {
+     "overall": 0.8462,
+     "sentence": 0.874662,
+     "passage": 0.817738
+    },
+    "ko": {
+     "overall": 0.864708,
+     "sentence": 0.874367,
+     "passage": 0.855049
+    },
+    "fr": {
+     "overall": 0.828246,
+     "sentence": 0.853841,
+     "passage": 0.802651
+    },
+    "de": {
+     "overall": 0.83955,
+     "sentence": 0.86155,
+     "passage": 0.81755
+    },
+    "pt-BR": {
+     "overall": 0.846711,
+     "sentence": 0.868742,
+     "passage": 0.82468
+    },
+    "ar": {
+     "overall": 0.804055,
+     "sentence": 0.843464,
+     "passage": 0.764646
+    },
+    "id": {
+     "overall": 0.864358,
+     "sentence": 0.884843,
+     "passage": 0.843874
+    }
+   },
+   "metricx24": {
+    "directions": 18,
+    "n": 3960,
+    "metricx24_ref": 4.033164,
+    "metricx24_ref_sentence": 2.585285,
+    "metricx24_ref_passage": 5.481042,
+    "metricx24_qe": 3.671204,
+    "metricx24_qe_sentence": 2.20182,
+    "metricx24_qe_passage": 5.140589,
+    "comet22": 0.843361,
+    "comet22_sentence": 0.865559,
+    "comet22_passage": 0.821163
+   }
+  },
+  "hy-mt3-7b": {
+   "kind": "local",
+   "completion": {
+    "attempted": 3960,
+    "ok": 3960,
+    "scored": 3960,
+    "rate": 1.0
+   },
+   "directions": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "comet22": {
+    "overall": 0.851955,
+    "sentence": 0.874869,
+    "passage": 0.829042,
+    "overall_measured": 0.851955
+   },
+   "chrf": {
+    "overall": 54.532496,
+    "sentence": 54.000012,
+    "passage": 55.064981,
+    "overall_measured": 54.532496
+   },
+   "overall_measured_directions": 18,
+   "n": {
+    "sentence": 3600,
+    "passage": 360
+   },
+   "cells": {
+    "en-ja": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.902485,
+      "chrf": 28.803705
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.891077,
+      "chrf": 34.025673
+     }
+    },
+    "ja-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.863184,
+      "chrf": 52.830828
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.815138,
+      "chrf": 53.060686
+     }
+    },
+    "en-zh-Hans": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.868276,
+      "chrf": 23.476521
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.855671,
+      "chrf": 31.17098
+     }
+    },
+    "zh-Hans-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.852017,
+      "chrf": 51.699366
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.786077,
+      "chrf": 50.299776
+     }
+    },
+    "en-es": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.870967,
+      "chrf": 62.064747
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.830703,
+      "chrf": 69.240841
+     }
+    },
+    "es-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.886969,
+      "chrf": 68.341515
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.818012,
+      "chrf": 70.473293
+     }
+    },
+    "en-ko": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.891088,
+      "chrf": 29.569173
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.888355,
+      "chrf": 40.528031
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.875583,
+      "chrf": 40.006586
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.896869,
+      "chrf": 41.101772
+     }
+    },
+    "ko-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.87415,
+      "chrf": 55.412596
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.835108,
+      "chrf": 56.438121
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.821496,
+      "chrf": 54.324517
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.844183,
+      "chrf": 58.749413
+     }
+    },
+    "en-fr": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.85838,
+      "chrf": 59.831447
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.811797,
+      "chrf": 64.738853
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.809208,
+      "chrf": 64.95192
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.813523,
+      "chrf": 64.502032
+     }
+    },
+    "fr-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.871905,
+      "chrf": 59.905094
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.82125,
+      "chrf": 62.28921
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.810158,
+      "chrf": 60.578475
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.828644,
+      "chrf": 64.151588
+     }
+    },
+    "en-de": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.870522,
+      "chrf": 58.206889
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.821324,
+      "chrf": 63.845512
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.818233,
+      "chrf": 60.175359
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.823385,
+      "chrf": 68.001702
+     }
+    },
+    "de-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.877341,
+      "chrf": 61.083339
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.834176,
+      "chrf": 63.740687
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.823112,
+      "chrf": 60.028378
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.841551,
+      "chrf": 67.77423
+     }
+    },
+    "en-pt-BR": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.876359,
+      "chrf": 62.830852
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.82724,
+      "chrf": 65.209376
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.809087,
+      "chrf": 63.353356
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.839342,
+      "chrf": 67.340653
+     }
+    },
+    "pt-BR-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.876207,
+      "chrf": 62.662831
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.825792,
+      "chrf": 64.653498
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.809538,
+      "chrf": 60.908467
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.836629,
+      "chrf": 68.745261
+     }
+    },
+    "en-ar": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.862692,
+      "chrf": 49.947453
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.773695,
+      "chrf": 33.631447
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.7594,
+      "chrf": 33.123807
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.783225,
+      "chrf": 34.238059
+     }
+    },
+    "ar-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.851436,
+      "chrf": 58.902261
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.784183,
+      "chrf": 49.56064
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.788123,
+      "chrf": 50.255972
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.781555,
+      "chrf": 48.791902
+     }
+    },
+    "en-id": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.906014,
+      "chrf": 61.579005
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.871249,
+      "chrf": 61.627592
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.861922,
+      "chrf": 62.003436
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.877467,
+      "chrf": 61.151476
+     }
+    },
+    "id-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.887653,
+      "chrf": 64.852586
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.831904,
+      "chrf": 56.635437
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.817744,
+      "chrf": 56.712365
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.841343,
+      "chrf": 56.546614
+     }
+    }
+   },
+   "pairs": {
+    "ja": {
+     "overall": 0.867971,
+     "sentence": 0.882834,
+     "passage": 0.853107
+    },
+    "zh-Hans": {
+     "overall": 0.84051,
+     "sentence": 0.860147,
+     "passage": 0.820874
+    },
+    "es": {
+     "overall": 0.851663,
+     "sentence": 0.878968,
+     "passage": 0.824358
+    },
+    "ko": {
+     "overall": 0.872175,
+     "sentence": 0.882619,
+     "passage": 0.861731
+    },
+    "fr": {
+     "overall": 0.840833,
+     "sentence": 0.865142,
+     "passage": 0.816523
+    },
+    "de": {
+     "overall": 0.850841,
+     "sentence": 0.873931,
+     "passage": 0.82775
+    },
+    "pt-BR": {
+     "overall": 0.8514,
+     "sentence": 0.876283,
+     "passage": 0.826516
+    },
+    "ar": {
+     "overall": 0.818001,
+     "sentence": 0.857064,
+     "passage": 0.778939
+    },
+    "id": {
+     "overall": 0.874205,
+     "sentence": 0.896833,
+     "passage": 0.851576
+    }
+   },
+   "metricx24": {
+    "directions": 18,
+    "n": 3960,
+    "metricx24_ref": 3.639311,
+    "metricx24_ref_sentence": 2.236647,
+    "metricx24_ref_passage": 5.041974,
+    "metricx24_qe": 3.549416,
+    "metricx24_qe_sentence": 2.042455,
+    "metricx24_qe_passage": 5.056378,
+    "comet22": 0.851955,
+    "comet22_sentence": 0.874869,
+    "comet22_passage": 0.829042
+   }
+  },
+  "hy-mt3-30b-a3b": {
+   "kind": "local",
+   "completion": {
+    "attempted": 3960,
+    "ok": 3959,
+    "scored": 3959,
+    "rate": 0.999747
+   },
+   "directions": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "comet22": {
+    "overall": 0.851549,
+    "sentence": 0.874821,
+    "passage": 0.828276,
+    "overall_measured": 0.851549
+   },
+   "chrf": {
+    "overall": 54.164563,
+    "sentence": 53.940899,
+    "passage": 54.388227,
+    "overall_measured": 54.164563
+   },
+   "overall_measured_directions": 18,
+   "n": {
+    "sentence": 3599,
+    "passage": 360
+   },
+   "cells": {
+    "en-ja": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.899823,
+      "chrf": 27.820966
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.890999,
+      "chrf": 35.005196
+     }
+    },
+    "ja-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 199,
+      "scored": 199,
+      "comet22": 0.862897,
+      "chrf": 53.704559
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.817018,
+      "chrf": 54.42368
+     }
+    },
+    "en-zh-Hans": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.864948,
+      "chrf": 22.652382
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.852951,
+      "chrf": 30.774452
+     }
+    },
+    "zh-Hans-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.851642,
+      "chrf": 52.146892
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.787232,
+      "chrf": 50.34826
+     }
+    },
+    "en-es": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.87041,
+      "chrf": 59.837316
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.826322,
+      "chrf": 67.121569
+     }
+    },
+    "es-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.888835,
+      "chrf": 68.66149
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.813234,
+      "chrf": 66.811464
+     }
+    },
+    "en-ko": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.889838,
+      "chrf": 28.558904
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.885418,
+      "chrf": 39.337649
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.880192,
+      "chrf": 39.290153
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.888902,
+      "chrf": 39.36374
+     }
+    },
+    "ko-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.875834,
+      "chrf": 56.548696
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.83861,
+      "chrf": 56.509228
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.82547,
+      "chrf": 55.625584
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.84737,
+      "chrf": 57.475921
+     }
+    },
+    "en-fr": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.856289,
+      "chrf": 60.014156
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.810104,
+      "chrf": 63.687764
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.807906,
+      "chrf": 62.351307
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.81157,
+      "chrf": 65.174133
+     }
+    },
+    "fr-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.873434,
+      "chrf": 61.144316
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.819551,
+      "chrf": 61.617193
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.807895,
+      "chrf": 60.042719
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.827322,
+      "chrf": 63.33245
+     }
+    },
+    "en-de": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.86976,
+      "chrf": 58.446058
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.825717,
+      "chrf": 64.002514
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.828247,
+      "chrf": 61.83775
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.82403,
+      "chrf": 66.465829
+     }
+    },
+    "de-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.878911,
+      "chrf": 62.680617
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.830533,
+      "chrf": 62.793908
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.816778,
+      "chrf": 59.077039
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.839702,
+      "chrf": 66.838312
+     }
+    },
+    "en-pt-BR": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.876941,
+      "chrf": 62.015516
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.824366,
+      "chrf": 63.545309
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.813321,
+      "chrf": 61.587762
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.831729,
+      "chrf": 65.789496
+     }
+    },
+    "pt-BR-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.877372,
+      "chrf": 62.291629
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.822768,
+      "chrf": 62.667037
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.807174,
+      "chrf": 59.03534
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.833164,
+      "chrf": 66.621023
+     }
+    },
+    "en-ar": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.863577,
+      "chrf": 49.740255
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.771154,
+      "chrf": 32.699259
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.754587,
+      "chrf": 32.481776
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.782199,
+      "chrf": 32.95589
+     }
+    },
+    "ar-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.85693,
+      "chrf": 59.66361
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.788943,
+      "chrf": 49.613134
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.788119,
+      "chrf": 49.56028
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.789492,
+      "chrf": 49.674144
+     }
+    },
+    "en-id": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.903625,
+      "chrf": 59.897264
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.869778,
+      "chrf": 61.514588
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.854478,
+      "chrf": 61.052334
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.879977,
+      "chrf": 62.005085
+     }
+    },
+    "id-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.885711,
+      "chrf": 65.111562
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.834277,
+      "chrf": 56.515885
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.818348,
+      "chrf": 55.389083
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.844897,
+      "chrf": 57.74083
+     }
+    }
+   },
+   "pairs": {
+    "ja": {
+     "overall": 0.867684,
+     "sentence": 0.88136,
+     "passage": 0.854009
+    },
+    "zh-Hans": {
+     "overall": 0.839193,
+     "sentence": 0.858295,
+     "passage": 0.820091
+    },
+    "es": {
+     "overall": 0.8497,
+     "sentence": 0.879622,
+     "passage": 0.819778
+    },
+    "ko": {
+     "overall": 0.872425,
+     "sentence": 0.882836,
+     "passage": 0.862014
+    },
+    "fr": {
+     "overall": 0.839845,
+     "sentence": 0.864862,
+     "passage": 0.814828
+    },
+    "de": {
+     "overall": 0.85123,
+     "sentence": 0.874336,
+     "passage": 0.828125
+    },
+    "pt-BR": {
+     "overall": 0.850362,
+     "sentence": 0.877156,
+     "passage": 0.823567
+    },
+    "ar": {
+     "overall": 0.820151,
+     "sentence": 0.860254,
+     "passage": 0.780049
+    },
+    "id": {
+     "overall": 0.873348,
+     "sentence": 0.894668,
+     "passage": 0.852027
+    }
+   },
+   "metricx24": {
+    "directions": 18,
+    "n": 3959,
+    "metricx24_ref": 3.608414,
+    "metricx24_ref_sentence": 2.196519,
+    "metricx24_ref_passage": 5.020309,
+    "metricx24_qe": 3.552361,
+    "metricx24_qe_sentence": 2.029922,
+    "metricx24_qe_passage": 5.074801,
+    "comet22": 0.851549,
+    "comet22_sentence": 0.874821,
+    "comet22_passage": 0.828276
+   }
+  },
+  "gpt-6.3-astra": {
+   "kind": "cloud",
+   "completion": {
+    "attempted": 3960,
+    "ok": 3960,
+    "scored": 3960,
+    "rate": 1.0
+   },
+   "directions": {
+    "sentence": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ],
+    "passage": [
+     "en-ja",
+     "ja-en",
+     "en-zh-Hans",
+     "zh-Hans-en",
+     "en-es",
+     "es-en",
+     "en-ko",
+     "ko-en",
+     "en-fr",
+     "fr-en",
+     "en-de",
+     "de-en",
+     "en-pt-BR",
+     "pt-BR-en",
+     "en-ar",
+     "ar-en",
+     "en-id",
+     "id-en"
+    ]
+   },
+   "comet22": {
+    "overall": 0.860514,
+    "sentence": 0.886339,
+    "passage": 0.834689,
+    "overall_measured": 0.860514
+   },
+   "chrf": {
+    "overall": 55.890684,
+    "sentence": 56.708822,
+    "passage": 55.072546,
+    "overall_measured": 55.890684
+   },
+   "overall_measured_directions": 18,
+   "n": {
+    "sentence": 3600,
+    "passage": 360
+   },
+   "cells": {
+    "en-ja": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.900751,
+      "chrf": 27.137692
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.896155,
+      "chrf": 33.336446
+     }
+    },
+    "ja-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.88715,
+      "chrf": 61.385094
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.819535,
+      "chrf": 52.947411
+     }
+    },
+    "en-zh-Hans": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.872193,
+      "chrf": 23.587507
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.858844,
+      "chrf": 30.992725
+     }
+    },
+    "zh-Hans-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.871445,
+      "chrf": 57.921484
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.7834,
+      "chrf": 47.079046
+     }
+    },
+    "en-es": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.872879,
+      "chrf": 58.216941
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.831494,
+      "chrf": 66.692062
+     }
+    },
+    "es-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.905117,
+      "chrf": 74.459396
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.815008,
+      "chrf": 65.770607
+     }
+    },
+    "en-ko": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.891538,
+      "chrf": 27.463361
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.880275,
+      "chrf": 34.142332
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.866257,
+      "chrf": 33.364761
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.88962,
+      "chrf": 34.967797
+     }
+    },
+    "ko-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.895039,
+      "chrf": 63.188929
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.849151,
+      "chrf": 61.604576
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.837543,
+      "chrf": 60.103831
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.85689,
+      "chrf": 63.230237
+     }
+    },
+    "en-fr": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.867217,
+      "chrf": 61.877901
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.810015,
+      "chrf": 61.647446
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.802011,
+      "chrf": 60.618792
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.815351,
+      "chrf": 62.777469
+     }
+    },
+    "fr-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.886646,
+      "chrf": 64.328288
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.830122,
+      "chrf": 65.342785
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.819353,
+      "chrf": 63.842536
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.837302,
+      "chrf": 66.976422
+     }
+    },
+    "en-de": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.880431,
+      "chrf": 60.264987
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.823383,
+      "chrf": 63.326156
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.820393,
+      "chrf": 60.519451
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.825376,
+      "chrf": 66.478063
+     }
+    },
+    "de-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.893494,
+      "chrf": 66.798882
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.836494,
+      "chrf": 64.805775
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.82178,
+      "chrf": 60.415156
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.846303,
+      "chrf": 69.565439
+     }
+    },
+    "en-pt-BR": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.884666,
+      "chrf": 61.505521
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.830182,
+      "chrf": 61.334036
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.817375,
+      "chrf": 60.03662
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.83872,
+      "chrf": 62.82599
+     }
+    },
+    "pt-BR-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.887688,
+      "chrf": 66.993721
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.831522,
+      "chrf": 66.718003
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.816007,
+      "chrf": 63.971406
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.841865,
+      "chrf": 69.702042
+     }
+    },
+    "en-ar": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.864848,
+      "chrf": 46.325127
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.81649,
+      "chrf": 39.857997
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.801098,
+      "chrf": 36.246935
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.826751,
+      "chrf": 44.223122
+     }
+    },
+    "ar-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.880108,
+      "chrf": 67.898834
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.804412,
+      "chrf": 54.35454
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.801652,
+      "chrf": 53.873579
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.806252,
+      "chrf": 54.881312
+     }
+    },
+    "en-id": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.907099,
+      "chrf": 59.249517
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.867973,
+      "chrf": 60.783609
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.856083,
+      "chrf": 60.647156
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.875901,
+      "chrf": 60.880794
+     }
+    },
+    "id-en": {
+     "sentence": {
+      "attempted": 200,
+      "ok": 200,
+      "scored": 200,
+      "comet22": 0.905784,
+      "chrf": 72.155615
+     },
+     "passage": {
+      "attempted": 20,
+      "ok": 20,
+      "scored": 20,
+      "comet22": 0.839939,
+      "chrf": 60.570269
+     },
+     "set-8": {
+      "scored": 8,
+      "comet22": 0.824362,
+      "chrf": 59.691462
+     },
+     "set-12": {
+      "scored": 12,
+      "comet22": 0.850324,
+      "chrf": 61.524036
+     }
+    }
+   },
+   "pairs": {
+    "ja": {
+     "overall": 0.875898,
+     "sentence": 0.893951,
+     "passage": 0.857845
+    },
+    "zh-Hans": {
+     "overall": 0.846471,
+     "sentence": 0.871819,
+     "passage": 0.821122
+    },
+    "es": {
+     "overall": 0.856125,
+     "sentence": 0.888998,
+     "passage": 0.823251
+    },
+    "ko": {
+     "overall": 0.879001,
+     "sentence": 0.893288,
+     "passage": 0.864713
+    },
+    "fr": {
+     "overall": 0.8485,
+     "sentence": 0.876931,
+     "passage": 0.820069
+    },
+    "de": {
+     "overall": 0.85845,
+     "sentence": 0.886962,
+     "passage": 0.829938
+    },
+    "pt-BR": {
+     "overall": 0.858514,
+     "sentence": 0.886177,
+     "passage": 0.830852
+    },
+    "ar": {
+     "overall": 0.841465,
+     "sentence": 0.872478,
+     "passage": 0.810451
+    },
+    "id": {
+     "overall": 0.880199,
+     "sentence": 0.906441,
+     "passage": 0.853956
+    }
+   },
+   "metricx24": {
+    "directions": 18,
+    "n": 3960,
+    "metricx24_ref": 3.448247,
+    "metricx24_ref_sentence": 1.96098,
+    "metricx24_ref_passage": 4.935513,
+    "metricx24_qe": 3.616771,
+    "metricx24_qe_sentence": 2.006459,
+    "metricx24_qe_passage": 5.227083,
+    "comet22": 0.860514,
+    "comet22_sentence": 0.886339,
+    "comet22_passage": 0.834689
+   }
   }
  },
  "rankings": {
@@ -20647,6 +22799,8 @@
     "gemma-4-31b-it",
     "index-translate-35b-a3b-preview",
     "translategemma-27b",
+    "hy-mt3-7b",
+    "hy-mt3-30b-a3b",
     "qwen3.5-27b",
     "translategemma-12b",
     "gemma-4-12b-it",
@@ -20654,6 +22808,7 @@
     "index-translate-2b",
     "hy-mt2-1.8b",
     "translategemma-4b",
+    "hy-mt3-1.8b",
     "qwen3.5-9b",
     "gemma-4-e4b-it",
     "apple-translation",
@@ -20667,6 +22822,7 @@
     "gemini-4-neon",
     "gemini-4-argon",
     "claude-fable-5-2",
+    "gpt-6.3-astra",
     "gemini-4-hydrogen",
     "gpt-6-luna",
     "claude-sonnet-5-5",
@@ -20687,6 +22843,8 @@
     "seed-x-ppo-7b",
     "translategemma-27b",
     "qwen3.5-27b",
+    "hy-mt3-7b",
+    "hy-mt3-30b-a3b",
     "gemma-4-12b-it",
     "translategemma-12b",
     "index-translate-2b",
@@ -20694,6 +22852,7 @@
     "gemma-4-e4b-it",
     "apple-translation",
     "hy-mt2-1.8b",
+    "hy-mt3-1.8b",
     "translategemma-4b",
     "gemma-4-e2b-it",
     "qwen3.5-4b",
@@ -20706,6 +22865,7 @@
     "gemini-4-neon",
     "gpt-6.1-terra",
     "gemini-4-hydrogen",
+    "gpt-6.3-astra",
     "gemini-3.8-flash",
     "claude-sonnet-5-5",
     "gpt-6-luna",
@@ -20724,12 +22884,15 @@
     "index-translate-35b-a3b-preview",
     "gemma-4-31b-it",
     "translategemma-12b",
+    "hy-mt3-7b",
+    "hy-mt3-30b-a3b",
     "gemma-4-12b-it",
     "qwen3.5-27b",
     "index-translate-2b",
     "hy-mt2-1.8b",
     "seed-x-ppo-7b",
     "translategemma-4b",
+    "hy-mt3-1.8b",
     "gemma-4-e4b-it",
     "qwen3.5-9b",
     "gemma-4-e2b-it",
@@ -20741,6 +22904,7 @@
     "gpt-6.1-terra",
     "deepl-api",
     "gpt-6-luna",
+    "gpt-6.3-astra",
     "claude-opus-5-5",
     "gemini-4-neon",
     "gemini-4-hydrogen",
@@ -20814,6 +22978,30 @@
     -0.002978
    ],
    "n": 3960
+  },
+  {
+   "view": "overall",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-7b",
+   "delta": -0.006711,
+   "ci95": [
+    -0.008073,
+    -0.005509
+   ],
+   "n": 3960
+  },
+  {
+   "view": "overall",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-30b-a3b",
+   "delta": -0.007114,
+   "ci95": [
+    -0.008299,
+    -0.006019
+   ],
+   "n": 3959
   },
   {
    "view": "overall",
@@ -20896,6 +23084,18 @@
    "ci95": [
     -0.016798,
     -0.013584
+   ],
+   "n": 3960
+  },
+  {
+   "view": "overall",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-1.8b",
+   "delta": -0.015305,
+   "ci95": [
+    -0.016856,
+    -0.013904
    ],
    "n": 3960
   },
@@ -21016,6 +23216,18 @@
    "ci95": [
     -0.002546,
     -0.000608
+   ],
+   "n": 3960
+  },
+  {
+   "view": "overall",
+   "kind": "cloud",
+   "leader": "gpt-6.1-terra",
+   "system": "gpt-6.3-astra",
+   "delta": -0.001627,
+   "ci95": [
+    -0.002521,
+    -0.000834
    ],
    "n": 3960
   },
@@ -21203,6 +23415,30 @@
    "view": "sentence",
    "kind": "local",
    "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-7b",
+   "delta": -0.006342,
+   "ci95": [
+    -0.007738,
+    -0.004948
+   ],
+   "n": 3600
+  },
+  {
+   "view": "sentence",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-30b-a3b",
+   "delta": -0.006383,
+   "ci95": [
+    -0.007646,
+    -0.005165
+   ],
+   "n": 3599
+  },
+  {
+   "view": "sentence",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
    "system": "gemma-4-12b-it",
    "delta": -0.006815,
    "ci95": [
@@ -21280,6 +23516,18 @@
    "ci95": [
     -0.017379,
     -0.013381
+   ],
+   "n": 3600
+  },
+  {
+   "view": "sentence",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-1.8b",
+   "delta": -0.015652,
+   "ci95": [
+    -0.017794,
+    -0.013602
    ],
    "n": 3600
   },
@@ -21388,6 +23636,18 @@
    "ci95": [
     -0.002973,
     -0.000754
+   ],
+   "n": 3600
+  },
+  {
+   "view": "sentence",
+   "kind": "cloud",
+   "leader": "claude-opus-5-5",
+   "system": "gpt-6.3-astra",
+   "delta": -0.002553,
+   "ci95": [
+    -0.003386,
+    -0.001728
    ],
    "n": 3600
   },
@@ -21551,6 +23811,30 @@
    "view": "passage",
    "kind": "local",
    "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-7b",
+   "delta": -0.00708,
+   "ci95": [
+    -0.009292,
+    -0.005082
+   ],
+   "n": 360
+  },
+  {
+   "view": "passage",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-30b-a3b",
+   "delta": -0.007845,
+   "ci95": [
+    -0.009856,
+    -0.005955
+   ],
+   "n": 360
+  },
+  {
+   "view": "passage",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
    "system": "gemma-4-12b-it",
    "delta": -0.008605,
    "ci95": [
@@ -21616,6 +23900,18 @@
    "ci95": [
     -0.017202,
     -0.012037
+   ],
+   "n": 360
+  },
+  {
+   "view": "passage",
+   "kind": "local",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "hy-mt3-1.8b",
+   "delta": -0.014959,
+   "ci95": [
+    -0.017195,
+    -0.012916
    ],
    "n": 360
   },
@@ -21712,6 +24008,18 @@
    "ci95": [
     -0.003129,
     -0.000767
+   ],
+   "n": 360
+  },
+  {
+   "view": "passage",
+   "kind": "cloud",
+   "leader": "gpt-6.1-terra",
+   "system": "gpt-6.3-astra",
+   "delta": -0.002102,
+   "ci95": [
+    -0.003757,
+    -0.000687
    ],
    "n": 360
   },
@@ -21892,6 +24200,18 @@
    "ci95": [
     0.000284,
     0.003581
+   ],
+   "n": 3960
+  },
+  {
+   "view": "overall",
+   "kind": "cloud-vs-local-leader",
+   "leader": "hy-mt2-30b-a3b",
+   "system": "gpt-6.3-astra",
+   "delta": 0.001847,
+   "ci95": [
+    0.000465,
+    0.003308
    ],
    "n": 3960
   },
@@ -22136,12 +24456,12 @@
   {
    "view": "overall",
    "direction": "fr-en",
-   "cloud": "gemini-4-argon",
+   "cloud": "gpt-6.3-astra",
    "local": "hy-mt2-30b-a3b",
-   "delta": 0.005698,
+   "delta": 0.006261,
    "ci95": [
-    0.002673,
-    0.008978
+    0.003329,
+    0.009536
    ],
    "paired_n": 220,
    "n": 220,
@@ -22192,12 +24512,12 @@
   {
    "view": "overall",
    "direction": "pt-BR-en",
-   "cloud": "claude-fable-5-2",
+   "cloud": "gpt-6.3-astra",
    "local": "gemma-4-31b-it",
-   "delta": 0.004,
+   "delta": 0.0041,
    "ci95": [
-    0.001449,
-    0.006802
+    0.00194,
+    0.006267
    ],
    "paired_n": 220,
    "n": 220,
@@ -22220,12 +24540,12 @@
   {
    "view": "overall",
    "direction": "ar-en",
-   "cloud": "claude-opus-5-5",
+   "cloud": "gpt-6.3-astra",
    "local": "hy-mt2-30b-a3b",
-   "delta": 0.010482,
+   "delta": 0.010963,
    "ci95": [
-    0.007016,
-    0.014115
+    0.007881,
+    0.014093
    ],
    "paired_n": 220,
    "n": 220,
@@ -22346,12 +24666,12 @@
   {
    "view": "sentence",
    "direction": "es-en",
-   "cloud": "claude-fable-5-2",
+   "cloud": "gpt-6.3-astra",
    "local": "plamo-3-translate-31b",
-   "delta": 0.010898,
+   "delta": 0.011056,
    "ci95": [
-    0.007287,
-    0.014613
+    0.007371,
+    0.014892
    ],
    "paired_n": 200,
    "n": 200,
@@ -22668,12 +24988,12 @@
   {
    "view": "passage",
    "direction": "fr-en",
-   "cloud": "gemini-4-argon",
+   "cloud": "gpt-6.3-astra",
    "local": "hy-mt2-7b",
-   "delta": 0.00555,
+   "delta": 0.005685,
    "ci95": [
-    0.001485,
-    0.01028
+    0.001578,
+    0.010863
    ],
    "paired_n": 20,
    "n": 20,
@@ -22752,12 +25072,12 @@
   {
    "view": "passage",
    "direction": "ar-en",
-   "cloud": "gpt-6.1-terra",
+   "cloud": "gpt-6.3-astra",
    "local": "hy-mt2-30b-a3b",
-   "delta": 0.005203,
+   "delta": 0.006917,
    "ci95": [
-    0.000758,
-    0.009928
+    0.001808,
+    0.012212
    ],
    "paired_n": 20,
    "n": 20,
@@ -22957,8 +25277,8 @@
     "score": 0.871912
    },
    "cloud": {
-    "system": "gpt-6.1-terra",
-    "score": 0.876839
+    "system": "gpt-6.3-astra",
+    "score": 0.876931
    }
   },
   {
@@ -23595,6 +25915,70 @@
     "ci95": [
      0.006277,
      0.010073
+    ],
+    "n": 360
+   }
+  },
+  {
+   "family": "Hy-MT3",
+   "smaller": "hy-mt3-1.8b",
+   "larger": "hy-mt3-7b",
+   "overall": {
+    "directions": 18,
+    "delta": 0.008594,
+    "ci95": [
+     0.007124,
+     0.010055
+    ],
+    "n": 3960
+   },
+   "sentence": {
+    "directions": 18,
+    "delta": 0.00931,
+    "ci95": [
+     0.007238,
+     0.011431
+    ],
+    "n": 3600
+   },
+   "passage": {
+    "directions": 18,
+    "delta": 0.007879,
+    "ci95": [
+     0.005945,
+     0.009849
+    ],
+    "n": 360
+   }
+  },
+  {
+   "family": "Hy-MT3",
+   "smaller": "hy-mt3-7b",
+   "larger": "hy-mt3-30b-a3b",
+   "overall": {
+    "directions": 18,
+    "delta": -0.000403,
+    "ci95": [
+     -0.001342,
+     0.000484
+    ],
+    "n": 3959
+   },
+   "sentence": {
+    "directions": 18,
+    "delta": -4.1e-05,
+    "ci95": [
+     -0.001263,
+     0.001125
+    ],
+    "n": 3599
+   },
+   "passage": {
+    "directions": 18,
+    "delta": -0.000765,
+    "ci95": [
+     -0.002137,
+     0.000605
     ],
     "n": 360
    }

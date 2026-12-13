@@ -109,7 +109,7 @@ class PublishedSecondJudgeTest(unittest.TestCase):
 
     def test_both_judges_annotated_the_same_outputs(self):
         self.assertEqual(sorted(self.first), sorted(self.second))
-        self.assertEqual(len(self.second), 40)
+        self.assertEqual(len(self.second), 44)
         keep = ("id", "direction", "type", "subset", "doc", "status", "reason", "shared")
         for sid, data in self.second.items():
             self.assertEqual([{k: r[k] for k in keep} for r in data["rows"]],

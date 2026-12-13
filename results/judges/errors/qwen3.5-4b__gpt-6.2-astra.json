@@ -262,7 +262,7 @@
    "critical": 0,
    "major": 0,
    "minor": 1,
-   "shared": 32
+   "shared": 36
   },
   {
    "id": "ntrex/141/ja-en",
@@ -717,7 +717,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 17
+   "shared": 21
   },
   {
    "id": "ntrex/757/zh-Hans-en",
@@ -1107,7 +1107,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 11
+   "shared": 14
   },
   {
    "id": "ntrex/950/es-en",
@@ -1744,7 +1744,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 15
+   "shared": 16
   },
   {
    "id": "ntrex/1321/en-fr",
@@ -2368,7 +2368,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 39
+   "shared": 43
   },
   {
    "id": "ntrex/496/de-en",
@@ -2758,7 +2758,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 5
+   "shared": 6
   },
   {
    "id": "ntrex/296/pt-BR-en",
@@ -2797,7 +2797,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 12
+   "shared": 13
   },
   {
    "id": "ntrex/1832/pt-BR-en",
@@ -2979,7 +2979,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 6
+   "shared": 7
   },
   {
    "id": "ntrex/478/en-ar",
@@ -3603,7 +3603,7 @@
    "critical": 0,
    "major": 0,
    "minor": 0,
-   "shared": 8
+   "shared": 9
   },
   {
    "id": "ntrex/461/id-en",

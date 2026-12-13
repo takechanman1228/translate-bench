@@ -214,6 +214,24 @@ class PublicTreeTest(unittest.TestCase):
                             ("results/hard-cases/translations/sub/a.jsonl", "file outside the results allow-list")):
             self.assertIn(issue, self.issues(self.repo({name: row})), name)
 
+    def test_email_case_variant_is_bound_to_reviewed_row_and_path(self):
+        address = join("someone", "@", "example.org")
+        path = "results/translations/sys-a.jsonl"
+        row = json.dumps({"id": "x", "translation": address.capitalize()})
+        variant = {path: sha(row)}
+        allowed = dict(emails={sha(address)})
+        patched = tuple((pattern, fields, allowed) for pattern, fields, _ in check_public_tree.TEXT_FILES)
+        with mock.patch.object(check_public_tree, "TEXT_FILES", patched), \
+                mock.patch.object(check_public_tree, "CASE_VARIANT_ROWS", variant):
+            inspect = check_public_tree.inspect
+            self.assertEqual(inspect(path, (row + "\n").encode()), set())
+            self.assertIn("email", inspect(path, row.replace('"x"', '"y"').encode()))
+            self.assertIn("email", inspect("results/translations/sys-b.jsonl", row.encode()))
+            self.assertIn("email", inspect(path, (row + "\n" + row.replace('"x"', '"y"')).encode()))
+            self.assertIn("email", inspect("notes.md", row.encode()))
+            allowed.clear()
+            self.assertIn("email", inspect(path, row.encode()))
+
     def test_text_files_keep_the_text_wide_rules(self):
         address, phrase = join("someone", "@", "example.org"), PLANTED["machine_bigrams"][0]
         allowed = dict(emails={sha(address)}, machine_bigrams={sha(phrase)})

@@ -93,13 +93,13 @@ translate-bench compare --results private/runs/my-model/score --judge private/ju
 
 ## Example: a GGUF model with llama-server
 
-This is how the 23 GGUF models here were run.
+The 26 GGUF models ran through llama-server.
 
 ```sh
 llama-server -m my-model-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -c 4096 -np 1 --jinja
 ```
 
-For N parallel requests, start the server with `-np N -c $((4096 * N))` and pass `--concurrency N` to `run`.
+For N parallel requests, start the server with `-np N -c $((4096 * N))` and pass `--concurrency N` to `run`. For the Hy-MT3 quality runs, use 4 for 1.8B and 7B and 1 for 30B-A3B.
 
 Try a few items first. A partial run gets scores but no rank, and the first COMET-22 score downloads the checkpoint (about 2.3 GB).
 

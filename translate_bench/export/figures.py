@@ -87,6 +87,9 @@ def draw(root, plt, path):
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, format="svg", bbox_inches="tight", pad_inches=0.15, metadata={"Date": None, "Creator": None})
     plt.close(fig)
+    # Matplotlib leaves spaces before line breaks in SVG paths.
+    path.write_text("".join(line.rstrip() + "\n" for line in path.read_text(encoding="utf-8").splitlines()),
+                    encoding="utf-8")
 
 
 def main(argv=None):

@@ -298,9 +298,25 @@ def text_value(key, value):
     return isinstance(value, str)
 
 
-def allowed_email(match, allowed):
-    address = ADDRESS.search(match)
-    return sha(address.group(0) if address else match) in allowed.get("emails", ())
+# The German translation of NTREX 1875 capitalises the first letter of the organisation's
+# published address. Permit that case change only in the exact reviewed JSONL row.
+CASE_VARIANT_ROWS = {
+    "results/translations/hy-mt3-1.8b.jsonl": "0d3556151f3e94e930f5b020c7cf7abb8af51822db3d12b8a9a81b74eae564d1",
+}
+
+
+def allowed_email(match, allowed, path):
+    address = ADDRESS.search(match.group(0))
+    value = address.group(0) if address else match.group(0)
+    emails = allowed.get("emails", ())
+    if sha(value) in emails:
+        return True
+    if path not in CASE_VARIANT_ROWS or sha(value.lower()) not in emails:
+        return False
+    text = match.string
+    start = text.rfind("\n", 0, match.start()) + 1
+    end = text.find("\n", match.end())
+    return sha(text[start:end if end >= 0 else None]) == CASE_VARIANT_ROWS[path]
 
 
 def walk(value, key, path, problems, rows_file):
@@ -329,7 +345,7 @@ def inspect(path, data, lists=None):
     exempt = texts[1] if texts else {}
     for name, pattern in PATTERNS.items():
         for match in pattern.finditer(text):
-            if name == "email" and (NOREPLY.fullmatch(match.group(0)) or allowed_email(match.group(0), exempt)):
+            if name == "email" and (NOREPLY.fullmatch(match.group(0)) or allowed_email(match, exempt, path)):
                 continue
             problems.add(name)
             break

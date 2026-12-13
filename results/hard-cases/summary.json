@@ -27,7 +27,8 @@
   "upstream_model": "google/gemini-3.8-flash",
   "upstream_name": "Gemini 3.8 Flash",
   "client_versions": [
-   "2.1.330 (Claude Code)"
+   "2.1.330 (Claude Code)",
+   "2.1.334 (Claude Code)"
   ],
   "calls": "one per rule",
   "upstream_code": "scripts/41-score_leaderboard.py and server/utils.py:get_prompt_verify",
@@ -51,9 +52,9 @@
  },
  "measured": {
   "first": "2026-11-26",
-  "last": "2026-11-26"
+  "last": "2026-12-12"
  },
- "aggregation": "An item passes when every one of its verification rules passed. The pass rate is the share of passed items; unsupported and empty items count as failed. Systems with any unscored item are listed as incomplete and not summarized.",
+ "aggregation": "An item passes when every one of its verification rules passed. The pass rate is the share of passed items; unsupported and empty items count as failed. Systems with any unscored item are listed as incomplete and not summarized. Systems in direction_only_systems were evaluated on every item in the release's directions. Their all field is null because no full-dataset result was measured.",
  "bootstrap": {
   "description": "95% percentile intervals of 2,000 draws of items with replacement (NumPy PCG64, seeded with the first eight bytes of SHA-256 of the seed string): the draws over all items come first, then those over the items in the release's directions; every system gets the same draws.",
   "draws": 2000,
@@ -7606,6 +7607,80 @@
     }
    }
   },
+  "gpt-6.3-astra": {
+   "all": null,
+   "our_directions": {
+    "items": 208,
+    "passed": 104,
+    "pass_rate": 0.5,
+    "ci95": [
+     0.432692,
+     0.567428
+    ]
+   },
+   "unsupported": 0,
+   "empty": 0,
+   "unscored": 0,
+   "rules_checked": 283,
+   "rules_skipped": 72,
+   "by_pair": {
+    "ara-eng": {
+     "items": 18,
+     "passed": 1,
+     "pass_rate": 0.055556
+    },
+    "deu-eng": {
+     "items": 11,
+     "passed": 8,
+     "pass_rate": 0.727273
+    },
+    "eng-deu": {
+     "items": 20,
+     "passed": 12,
+     "pass_rate": 0.6
+    },
+    "eng-fra": {
+     "items": 20,
+     "passed": 10,
+     "pass_rate": 0.5
+    },
+    "eng-zho": {
+     "items": 20,
+     "passed": 13,
+     "pass_rate": 0.65
+    },
+    "fra-eng": {
+     "items": 20,
+     "passed": 11,
+     "pass_rate": 0.55
+    },
+    "ind-eng": {
+     "items": 20,
+     "passed": 15,
+     "pass_rate": 0.75
+    },
+    "jpn-eng": {
+     "items": 20,
+     "passed": 16,
+     "pass_rate": 0.8
+    },
+    "kor-eng": {
+     "items": 19,
+     "passed": 14,
+     "pass_rate": 0.736842
+    },
+    "spa-eng": {
+     "items": 20,
+     "passed": 3,
+     "pass_rate": 0.15
+    },
+    "zho-eng": {
+     "items": 20,
+     "passed": 1,
+     "pass_rate": 0.05
+    }
+   }
+  },
   "hy-mt2-1.8b": {
    "all": {
     "items": 911,
@@ -8667,6 +8742,228 @@
     },
     "vls-eng": {
      "items": 2,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "zho-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    }
+   }
+  },
+  "hy-mt3-1.8b": {
+   "all": null,
+   "our_directions": {
+    "items": 208,
+    "passed": 0,
+    "pass_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "unsupported": 0,
+   "empty": 0,
+   "unscored": 0,
+   "rules_checked": 215,
+   "rules_skipped": 140,
+   "by_pair": {
+    "ara-eng": {
+     "items": 18,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "deu-eng": {
+     "items": 11,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-deu": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-fra": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-zho": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "fra-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "ind-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "jpn-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "kor-eng": {
+     "items": 19,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "spa-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "zho-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    }
+   }
+  },
+  "hy-mt3-30b-a3b": {
+   "all": null,
+   "our_directions": {
+    "items": 208,
+    "passed": 7,
+    "pass_rate": 0.033654,
+    "ci95": [
+     0.009615,
+     0.057692
+    ]
+   },
+   "unsupported": 0,
+   "empty": 0,
+   "unscored": 0,
+   "rules_checked": 227,
+   "rules_skipped": 128,
+   "by_pair": {
+    "ara-eng": {
+     "items": 18,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "deu-eng": {
+     "items": 11,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-deu": {
+     "items": 20,
+     "passed": 1,
+     "pass_rate": 0.05
+    },
+    "eng-fra": {
+     "items": 20,
+     "passed": 1,
+     "pass_rate": 0.05
+    },
+    "eng-zho": {
+     "items": 20,
+     "passed": 5,
+     "pass_rate": 0.25
+    },
+    "fra-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "ind-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "jpn-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "kor-eng": {
+     "items": 19,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "spa-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "zho-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    }
+   }
+  },
+  "hy-mt3-7b": {
+   "all": null,
+   "our_directions": {
+    "items": 208,
+    "passed": 3,
+    "pass_rate": 0.014423,
+    "ci95": [
+     0.0,
+     0.033654
+    ]
+   },
+   "unsupported": 0,
+   "empty": 0,
+   "unscored": 0,
+   "rules_checked": 224,
+   "rules_skipped": 131,
+   "by_pair": {
+    "ara-eng": {
+     "items": 18,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "deu-eng": {
+     "items": 11,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-deu": {
+     "items": 20,
+     "passed": 1,
+     "pass_rate": 0.05
+    },
+    "eng-fra": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "eng-zho": {
+     "items": 20,
+     "passed": 2,
+     "pass_rate": 0.1
+    },
+    "fra-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "ind-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "jpn-eng": {
+     "items": 20,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "kor-eng": {
+     "items": 19,
+     "passed": 0,
+     "pass_rate": 0.0
+    },
+    "spa-eng": {
+     "items": 20,
      "passed": 0,
      "pass_rate": 0.0
     },
@@ -14456,5 +14753,11 @@
   }
  },
  "incomplete": [],
- "pending": []
+ "pending": [],
+ "direction_only_systems": [
+  "gpt-6.3-astra",
+  "hy-mt3-1.8b",
+  "hy-mt3-30b-a3b",
+  "hy-mt3-7b"
+ ]
 }

@@ -184,7 +184,11 @@
   // State in the URL hash: #view?key=value&...
 
   // Compare starts with the top local and the top cloud system on the Overall score, and DeepL API (the judge's
-  // baseline); a system page compares its system with the same three.
+  // baseline). A system with two measured generations opens the pair with the older one as baseline.
+  const VERSION_PAIRS = [
+    ["gpt-6.2-astra", "gpt-6.3-astra"],
+    ...["1.8b", "7b", "30b-a3b"].map((size) => ["hy-mt2-" + size, "hy-mt3-" + size]),
+  ];
   const topOverall = (kind) => SYS.filter((s) => s.kind === kind && s.overall && isNum(s.overall.overall))
     .sort((a, b) => b.overall.overall - a.overall.overall)[0];
   const COMPARE_WITH = [topOverall("local"), topOverall("cloud"), BY[J.reference]].filter(Boolean).map((s) => s.id)
@@ -1792,6 +1796,7 @@
       ["Total parameters", sys.parameters ? `${(sys.parameters / 1e9).toFixed(2)}B${sys.moe ? " (mixture of experts)" : ""}` : null],
       ["Weights", sys.format ? `${sys.format}${sys.quantization ? ", " + sys.quantization : ""}${sys.download ? `, ${fx(gib(sys.download), 2)} GiB` : ""}` : null],
       ["Licence", sys.license], ["Runtime", sys.runtime], ["Client", sys.client ? `${sys.client} (${sys.via})` : null],
+      ["Standard test", sys.measured ? [...new Set([sys.measured.first, sys.measured.last])].join(" – ") : null],
       ["Reasoning effort", sys.reasoning], ["Prompt profile", sys.prompt],
       ["Items per request", sys.per_request ? `${sys.per_request.sentence} sentence(s) / ${sys.per_request.passage} passage(s)` : null],
       ["Concurrency", sys.concurrent],
@@ -1909,11 +1914,14 @@
         : metricsHead.map((_, j) => h("td", { class: "n na" + (j === metricsHead.length - 1 ? " group-end" : "") }, "—")));
       return h("tr", null, h("th", { scope: "row", class: "sys" }, dirName(d)), c(s), c(p));
     });
-    const compareHref = hashFor("compare", { sys: [sys.id, ...COMPARE_WITH].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).join(",") });
+    const pair = VERSION_PAIRS.find((ids) => ids.includes(sys.id) && ids.every((id) => BY[id]));
+    const compared = pair || [...new Set([sys.id, ...COMPARE_WITH])].slice(0, 4);
+    const compareHref = hashFor("compare", { sys: compared.join(","), id: "" });
+    const compareLabel = pair ? "Compare with " + BY[pair.find((id) => id !== sys.id)].name : "Compare";
     return [h("p", { class: "back" }, h("a", { href: hashFor("leaderboard", { id: "" }) }, "← Leaderboard")),
       h("div", { class: "titlebar" },
         h("h1", null, markedName(sys, h("span", null, sys.name)), " ", h("span", { class: "badge-kind kbar " + sys.kind }, sys.kind === "local" ? "Local" : "Cloud")),
-        h("a", { class: "btn", href: compareHref }, "Compare")),
+        h("a", { class: "btn", href: compareHref }, compareLabel)),
       tiles,
       h("h2", null, "By direction"),
       tableWrap("Scores by direction", h("table", { class: "bydir" },
